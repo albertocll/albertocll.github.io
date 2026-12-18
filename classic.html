@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alberto Claros López · Desarrollador junior</title>
+<meta name="description" content="Desarrollador junior en Sevilla. Java, Spring Boot, C# y .NET. Tres proyectos publicados. Busco mi primer equipo.">
+<meta property="og:title" content="Alberto Claros López · Desarrollador junior">
+<meta property="og:description" content="Entreno código como entreno fuerza: todos los días. Tres proyectos publicados.">
+<meta property="og:image" content="profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--line:#2a2a2e;--ink:#f2f0ea;--muted:#9a9a9f;--acid:#d4ff3a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.01em}
+.mono{font-family:"Fira Code",ui-monospace,monospace}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;font:13px "Fira Code",monospace;color:var(--muted)}
+nav b{color:var(--acid);font-weight:600}
+nav div{display:flex;gap:22px}nav a{text-decoration:none}nav a:hover{color:var(--acid)}
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:end}
+.live{display:inline-flex;gap:10px;align-items:center;font:13px "Fira Code",monospace;color:var(--acid);border:1px solid var(--acid);padding:6px 12px;margin-bottom:22px}
+.live i{width:8px;height:8px;background:var(--acid);animation:bl 1.4s steps(1) infinite}
+@keyframes bl{50%{opacity:.2}}
+h1{font-size:clamp(64px,13vw,168px);line-height:.88}
+h1 span{color:var(--acid)}
+.tag{font-size:20px;max-width:36ch;color:#d6d4cd;margin-top:26px}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.1);display:block}
+.photo::after{content:"";position:absolute;inset:0;border:2px solid var(--acid);transform:translate(10px,10px);pointer-events:none}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-bottom:24px}
+.hud div{padding:20px 22px;border-right:1px solid var(--line)}.hud div:last-child{border:none}
+.hud b{display:block;font:400 44px/1 Anton,sans-serif;color:var(--acid)}
+.hud span{font:12.5px "Fira Code",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+section{padding:68px 0 0}
+h2{font-size:44px;margin-bottom:6px}
+.k{font:13px "Fira Code",monospace;color:var(--acid);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:60ch}
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.q{background:var(--panel);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;min-height:320px;transition:.2s}
+.q:hover{border-color:var(--acid);transform:translateY(-3px)}
+.q small{font:12.5px "Fira Code",monospace;color:var(--acid)}
+.q h3{font-size:36px;margin:8px 0 10px;line-height:1}
+.q p{color:#bdbbb4;font-size:15.5px;flex:1}
+.q .st{font:12.5px "Fira Code",monospace;color:var(--muted);margin:16px 0 12px}
+.q .lk{display:flex;gap:18px;font-weight:600;font-size:14.5px}
+.q .lk a{text-decoration:none;border-bottom:2px solid var(--acid)}
+.q .lk a:hover{color:var(--acid)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.bar{display:grid;grid-template-columns:150px 1fr 90px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.seg{display:flex;gap:4px}.seg i{height:12px;flex:1;background:#26262a}.seg i.on{background:var(--acid)}
+.bar em{font:12px "Fira Code",monospace;font-style:normal;color:var(--muted);text-align:right}
+.log{list-style:none;padding:0;border-left:2px solid var(--line)}
+.log li{position:relative;padding:0 0 26px 24px}
+.log li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--bg);border:2px solid var(--acid)}
+.log small{font:12.5px "Fira Code",monospace;color:var(--acid)}
+.log b{display:block;font-size:18px}.log span{color:var(--muted);font-size:15px}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.next div{border:1px dashed #3a3a3f;padding:22px}
+.next b{font:400 24px Anton,sans-serif;text-transform:uppercase;display:block;margin-bottom:6px}
+.next span{color:var(--muted);font-size:15px}
+.cta{margin-top:68px;border:2px solid var(--acid);padding:48px 32px;text-align:center}
+.cta h2{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 24px}
+.btn{display:inline-block;background:var(--acid);color:#0b0b0c;padding:15px 30px;font:600 15px "Fira Code",monospace;text-decoration:none;margin:5px;transition:.15s}
+.btn.o{background:none;color:var(--ink);border:1px solid #55555b}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
+footer{padding:40px 0 48px;text-align:center;font:12.5px "Fira Code",monospace;color:#6f6f74}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}.photo{max-width:260px}.hud{grid-template-columns:1fr 1fr}.hud div:nth-child(2){border-right:none}.hud div:nth-child(-n+2){border-bottom:1px solid var(--line)}.grid3,.next{grid-template-columns:1fr}nav div{display:none}.bar{grid-template-columns:120px 1fr 70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><span><b>&gt;</b> alberto.claros</span><div><a href="#misiones">misiones</a><a href="#stack">stack</a><a href="#log">trayectoria</a><a href="#contacto">contacto</a></div></div></nav>
+
+<div class="wrap">
+ <header class="hero">
+  <div>
+   <span class="live"><i></i>DISPONIBLE · SEVILLA · MÁLAGA · MADRID · REMOTO</span>
+   <h1 class="anton">Alberto<br><span>Claros</span></h1>
+   <p class="tag">Desarrollador junior backend y full stack. Entreno código como entreno fuerza: todos los días y sin atajos.</p>
+  </div>
+  <div class="photo"><img src="profile.jpg" alt="Alberto Claros López"></div>
+ </header>
+
+ <div class="hud">
+  <div><b>4</b><span>Proyectos publicados</span></div>
+  <div><b>94%</b><span>Cobertura de tests en el backend de LuzVerde</span></div>
+  <div><b>5</b><span>Días de fuerza por semana</span></div>
+  <div><b>B1</b><span>Inglés, en preparación</span></div>
+ </div>
+
+ <section id="misiones">
+  <span class="k">// misiones</span>
+  <h2 class="anton">Lo que he construido</h2>
+  <p class="sub">Cuatro proyectos reales, publicados y con código abierto. Lo que empiezo, lo termino.</p>
+  <div class="grid3">
+   <article class="q"><small>MISIÓN 01 · VIDEOJUEGO</small><h3 class="anton">NeonStrike2D</h3>
+    <p>Shooter cooperativo cyberpunk 2D con multijugador online en tiempo real, amigos, invitaciones y ranking. Cliente en Unity y backend propio. En prueba cerrada en Google Play.</p>
+    <div class="st">Unity 6 · C# · ASP.NET Core 9 · WebSocket · PostgreSQL</div>
+    <div class="lk"><a href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">Web</a><a href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">Código</a></div></article>
+   <article class="q"><small>MISIÓN 02 · APP ANDROID</small><h3 class="anton">LuzVerde</h3>
+    <p>Pegas una oferta de empleo y un semáforo te dice si aplicar o pasar, con los motivos. Backend con tests y app móvil.</p>
+    <div class="st">Spring Boot 3 · PostgreSQL · React Native</div>
+    <div class="lk"><a href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">Web</a><a href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">Código</a></div></article>
+   <article class="q"><small>MISIÓN 03 · FULL STACK</small><h3 class="anton">Vitalmas</h3>
+    <p>Aplicación de gestión médica completa, trabajada con pull requests. Release v2.0.0 publicada en GitHub.</p>
+    <div class="st">Spring Boot · React · PostgreSQL · Docker</div>
+    <div class="lk"><a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Código</a></div></article>
+   <article class="q"><small>MISIÓN 04 · APP ANDROID</small><h3 class="anton">Hot Guy Loading</h3>
+    <p>Le haces una foto al plato y la IA reconoce cada alimento y calcula kcal y proteína. Todo se queda en el móvil. Open source.</p>
+    <div class="st">React Native · Expo · TypeScript · Gemini / Claude</div>
+    <div class="lk"><a href="https://albertocll.github.io/HotGuyLoading/" target="_blank" rel="noopener">Web y APK</a><a href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">Código</a></div></article>
+  </div>
+ </section>
+
+ <section class="two">
+  <div id="stack">
+   <span class="k">// stack</span>
+   <h2 class="anton">Nivel actual</h2>
+   <p class="sub">Sin inflar. Lleno es lo que defiendo en una entrevista.</p>
+   <div class="bar"><span>Java · Spring Boot</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><em>sólido</em></div>
+   <div class="bar"><span>C# · .NET</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><em>sólido</em></div>
+   <div class="bar"><span>SQL · PostgreSQL</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><em>sólido</em></div>
+   <div class="bar"><span>Unity · Git</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><em>sólido</em></div>
+   <div class="bar"><span>React · JavaScript</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><em>en uso</em></div>
+   <div class="bar"><span>Angular · Symfony</span><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><em>prácticas</em></div>
+  </div>
+  <div id="log">
+   <span class="k">// trayectoria</span>
+   <h2 class="anton">Historial</h2>
+   <p class="sub">Del trabajo con personas al código.</p>
+   <ul class="log">
+    <li><small>FEB – JUN 2026</small><b>Prácticas full stack</b><span>CodeArts Solutions · Symfony y Angular</span></li>
+    <li><small>2024 – 2026</small><b>DAM · Cesur Sevilla</b><span>Desarrollo de Aplicaciones Multiplataforma</span></li>
+    <li><small>ANTES</small><b>Trabajo con personas</b><span>Ocio al aire libre, campamentos y cuidado directo de personas mayores, adolescentes y personas con discapacidad</span></li>
+   </ul>
+  </div>
+ </section>
+
+ <section>
+  <span class="k">// siguiente nivel</span>
+  <h2 class="anton">En lo que estoy</h2>
+  <div class="next" style="margin-top:24px">
+   <div><b>Inglés</b><span>Preparando el Cambridge B1.</span></div>
+   <div><b>Ingeniería de datos</b><span>Formándome por mi cuenta, con una especialización.</span></div>
+   <div><b>Automatización de pruebas</b><span>Curso de Selenium con Java.</span></div>
+  </div>
+ </section>
+
+ <div class="cta" id="contacto">
+  <h2 class="anton">¿Hablamos de tu equipo?</h2>
+  <a class="btn" href="mailto:albertoclaroslaboral@gmail.com">▶ albertoclaroslaboral@gmail.com</a>
+  <a class="btn o" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn o" href="https://github.com/albertocll" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn o" href="cv-alberto-claros.pdf" download>Descargar CV</a>
+  <a class="btn o" href="cv-alberto-claros-ats.pdf" download>CV en texto (ATS)</a>
+ </div>
+ <footer>Hecho en Sevilla · sin atajos</footer>
+</div>
+</body>
+</html>

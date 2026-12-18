@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Alberto Claros López · Desarrollador junior · Arcade</title>
+<meta name="description" content="Portfolio de Alberto Claros López, desarrollador junior en Sevilla. Java, Spring Boot, C# y .NET. Entra en la recreativa.">
+<meta property="og:title" content="Alberto Claros López · Insert coin">
+<meta property="og:description" content="Entra en la recreativa: tres proyectos, un stack y un desarrollador junior buscando equipo.">
+<meta property="og:image" content="profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--acid:#d4ff3a;--pink:#ff2d95;--ink:#f2f0ea;--muted:#a9a8b3}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#05040a;color:var(--ink);font:15px/1.55 "Fira Code",ui-monospace,monospace}
+#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.fx{position:fixed;inset:0;pointer-events:none}
+.scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.vig{background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+#flash{background:#fff;opacity:0}
+a{color:inherit}
+.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:12.5px;letter-spacing:.06em;z-index:5}
+header b{color:var(--acid);font-weight:600}
+#lvl{border:1px solid var(--acid);color:var(--acid);padding:3px 10px}
+header a{color:var(--muted);text-decoration:none;border-bottom:1px solid #55555e;margin-left:16px}
+header a:hover{color:var(--acid)}
+#bar{position:fixed;left:20px;right:20px;top:50px;height:3px;background:#1d1b2b;z-index:5}
+#bar i{display:block;height:100%;width:0;background:var(--acid)}
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:5}
+#dots button{width:12px;height:12px;background:#05040a;border:2px solid #7c7a8c;cursor:pointer;padding:0}
+#dots button.on{background:var(--acid);border-color:var(--acid)}
+#cap{position:fixed;left:0;right:0;bottom:46px;text-align:center;z-index:5;color:var(--acid);font-size:13px;letter-spacing:.06em;text-shadow:0 0 6px #000,0 0 2px #000;padding:0 16px;transition:opacity .3s;opacity:0;pointer-events:none}
+#hint{position:fixed;bottom:14px;font-size:11px;padding:0 12px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--muted);letter-spacing:.1em;z-index:5;transition:opacity .4s}
+.card{position:fixed;left:5vw;bottom:9vh;max-width:min(440px,90vw);background:rgba(5,4,10,.86);border:2px solid var(--acid);padding:22px 24px;z-index:4;opacity:0;transform:translateY(14px);pointer-events:none;transition:.45s;box-shadow:6px 6px 0 rgba(212,255,58,.25)}
+.card.on{opacity:1;transform:none;pointer-events:auto}
+.card small{color:var(--acid);font-size:12px;letter-spacing:.12em}
+.card h1,.card h2{font-size:40px;line-height:1;margin:6px 0 10px}
+.card h1 em{font-style:normal;color:var(--acid)}
+.card p{color:#d4d2cb;font-size:14px;margin-bottom:6px}
+.card ul{list-style:none;padding:0;margin-top:8px}
+.card li{padding:10px 0;border-top:1px solid #2c2a3a;font-size:13.5px;color:#d4d2cb}
+.card li b{display:block;color:var(--ink);font-size:15px}
+.card li span{color:var(--muted);font-size:12.5px}
+.card li a{color:var(--acid);margin-right:14px;font-size:13px}
+.btn{display:inline-block;background:var(--acid);color:#05040a;border:0;padding:12px 20px;font:600 14px "Fira Code",monospace;cursor:pointer;text-decoration:none;margin:10px 8px 0 0}
+.btn.o{background:none;color:var(--ink);border:1px solid #66657a}
+.btn:hover{box-shadow:3px 3px 0 var(--ink);transform:translate(-2px,-2px)}
+.live::before{content:"";display:inline-block;width:8px;height:8px;background:var(--acid);margin-right:8px;animation:bl 1.2s steps(1) infinite}
+@keyframes bl{50%{opacity:.15}}
+#boot{position:fixed;inset:0;background:#05040a;z-index:9;display:flex;align-items:center;justify-content:center;color:var(--acid);letter-spacing:.2em;transition:opacity .6s}
+#boot.off{opacity:0;pointer-events:none}
+.bars{display:flex;gap:5px;margin-top:6px}.bars i{width:14px;height:10px;background:#2a2a35}.bars i.on{background:var(--acid)}
+@media(max-width:700px){.card{left:12px;right:12px;bottom:36px;max-width:none;padding:16px}.card h1,.card h2{font-size:32px}#dots{right:8px}header a{margin-left:10px}}
+@media(prefers-reduced-motion:reduce){.live::before{animation:none}}
+#hint .hm{display:none}
+@media(max-width:700px),(pointer:coarse){
+#hint{bottom:10px;font-size:10.5px;letter-spacing:.06em}
+#hint .hd{display:none}#hint .hm{display:inline}
+.card{left:10px;right:10px;bottom:34px;max-width:none;max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;box-shadow:4px 4px 0 rgba(212,255,58,.25)}
+.card h1,.card h2{font-size:26px;margin:4px 0 8px}
+.card p{font-size:13px}
+.card li{padding:7px 0;font-size:12.5px}
+.card li b{font-size:14px}
+.card li span{font-size:12px}
+#dots{top:62px;right:auto;left:20px;transform:none;flex-direction:row;gap:10px}
+#cap{bottom:calc(46vh + 44px);font-size:11.5px}
+header{padding:12px 14px;font-size:11.5px}
+header a{margin-left:10px}
+}
+#info{font:inherit;letter-spacing:inherit;background:none;border:1px solid #55555e;color:var(--muted);padding:3px 10px;margin-right:12px;cursor:pointer}
+#info:hover{color:var(--acid);border-color:var(--acid)}
+body.noinfo .card:not(#c0),body.noinfo #cap{display:none!important}
+@media(max-width:700px),(pointer:coarse){header a{display:none}#info{margin-right:8px;padding:3px 8px}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="fx scan"></div><div class="fx vig"></div><div class="fx" id="flash"></div>
+<div id="boot">CARGANDO…</div>
+
+<header>
+ <div><b>&gt;</b> ALBERTO.EXE</div>
+ <div><button id="info" type="button" aria-pressed="true">INFO: SÍ</button><span id="lvl">SALA</span><a href="classic.html">versión normal</a></div>
+</header>
+<script>
+(function(){var b=document.getElementById('info');function set(on){document.body.classList.toggle('noinfo',!on);b.textContent=on?'INFO: SÍ':'INFO: NO';b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('info',on?'1':'0')}catch(e){}}
+var on=true;try{on=localStorage.getItem('info')!=='0'}catch(e){}set(on);
+b.addEventListener('click',function(e){e.stopPropagation();set(document.body.classList.contains('noinfo'))});})();
+</script>
+<div id="bar"><i></i></div>
+<nav id="dots" aria-label="Niveles"></nav>
+<div id="cap"></div>
+<div id="hint"><span class="hd">WASD · ↑ ↓ ← → · RATÓN PARA MIRAR (CLIC) · SHIFT CORRER · RUEDA AVANZA</span><span class="hm">DEDO IZQUIERDO: MOVERTE · DEDO DERECHO: MIRAR</span></div>
+
+<section class="card on" id="c0">
+ <small class="live">DISPONIBLE · SEVILLA · MÁLAGA · MADRID · REMOTO</small>
+ <h1 class="anton">Alberto <em>Claros</em> López</h1>
+ <p>Desarrollador junior backend y full stack. Java, Spring Boot, C# y .NET.</p>
+ <p>Entreno código como entreno fuerza: todos los días y sin atajos.</p>
+ <p style="color:#a9a8b3">Camina por la sala: portátil humeante, pesas, libros y mis proyectos. Entra por la pantalla de la máquina del fondo.</p>
+ <button class="btn" id="coin">▶ ENTRAR EN EL JUEGO</button>
+ <a class="btn o" href="classic.html">Ver versión normal</a>
+</section>
+
+<section class="card" id="c1">
+ <small>NIVEL 1</small><h2 class="anton">Misiones</h2>
+ <ul>
+  <li><b>NeonStrike2D</b><span>Shooter cooperativo cyberpunk con multijugador en tiempo real. Unity, ASP.NET Core 9, WebSocket. En prueba cerrada en Google Play.</span><br><a href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">web</a><a href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">código</a></li>
+  <li><b>LuzVerde</b><span>Pegas una oferta y un semáforo te dice si aplicar o pasar. Spring Boot, React Native, 94 % de cobertura de tests en el backend.</span><br><a href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">web</a><a href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">código</a></li>
+  <li><b>Vitalmas</b><span>Gestión médica full stack, Release v2.0.0 publicada en GitHub. Spring Boot, React, Docker.</span><br><a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">código</a></li>
+ <li><b>Hot Guy Loading</b><span>App de calorías por foto: la IA reconoce cada alimento del plato. React Native, Expo, Gemini o Claude. Open source.</span><br><a href="https://albertocll.github.io/HotGuyLoading/" target="_blank" rel="noopener">web</a><a href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">código</a></li>
+ </ul>
+</section>
+
+<section class="card" id="c2">
+ <small>NIVEL 2</small><h2 class="anton">Stack</h2>
+ <p>Lleno es lo que defiendo en una entrevista.</p>
+ <ul>
+  <li><b>Sólido</b><span>Java, Spring Boot, C#, .NET, ASP.NET Core, EF Core, SQL, PostgreSQL, Git, Unity</span></li>
+  <li><b>En uso</b><span>React, React Native, TypeScript, Docker, JUnit, Tailwind, WebSocket</span></li>
+  <li><b>De prácticas</b><span>Angular y Symfony en CodeArts Solutions</span></li>
+ </ul>
+</section>
+
+<section class="card" id="c3">
+ <small>NIVEL 3</small><h2 class="anton">Hall de la fama</h2>
+ <ul>
+  <li><b>2023 · freeCodeCamp</b><span>Algoritmos de JavaScript y Scientific Computing with Python. Así empecé.</span></li>
+  <li><b>2023 · Programación Full Web Stack</b><span>Adecco, Red.es y Core Networks.</span></li>
+  <li><b>2024 – 2026 · DAM en Cesur Sevilla</b><span>Desarrollo de Aplicaciones Multiplataforma. TFG con un 10.</span></li>
+  <li><b>2025 – 2026 · Prácticas dual</b><span>CodeArts Solutions. Symfony y Angular.</span></li>
+  <li><b>Antes · Trabajo con personas</b><span>Ocio al aire libre, campamentos y cuidado directo.</span></li>
+  <li><b>Hoy</b><span>Preparo el Cambridge B1, me formo en ingeniería de datos y busco mi primer equipo.</span></li>
+ </ul>
+</section>
+
+<section class="card" id="c4">
+ <small>NIVEL 4 · CONTINUE?</small><h2 class="anton">¿Hablamos de tu equipo?</h2>
+ <p>Si buscas a alguien que termine lo que empieza, escríbeme.</p>
+ <a class="btn" href="mailto:albertoclaroslaboral@gmail.com">▶ Correo</a>
+ <a class="btn o" href="cv-alberto-claros.pdf" download>CV</a>
+ <a class="btn o" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a>
+ <a class="btn o" href="https://github.com/albertocll" target="_blank" rel="noopener">GitHub</a>
+</section>
+
+<noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
+<script defer src="main.js"></script>
+</body>
+</html>
