@@ -194,7 +194,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
   x.className='x';x.type='button';x.textContent='\u00D7';x.setAttribute('aria-label','Cerrar panel');
   x.addEventListener('click',function(e){e.stopPropagation();card.classList.add('closed');card.classList.remove('on')});
   card.appendChild(x);
-  new MutationObserver(function(){if(!card.classList.contains('on'))card.classList.remove('closed')}).observe(card,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(function(){if(card.classList.contains('on')&&card.classList.contains('closed'))card.classList.remove('closed')}).observe(card,{attributes:true,attributeFilter:['class']});
  });
  window.__openProject=function(i){
   document.querySelectorAll('.card.proj').forEach(function(c){c.classList.remove('on','closed')});
@@ -209,6 +209,6 @@ var cd=document.getElementById('countdown');
  if(cd)cd.addEventListener('click',function(){var n=5,num=document.getElementById('cdnum');cd.disabled=true;num.textContent=n;var iv=setInterval(function(){n--;if(n<=0){clearInterval(iv);num.textContent='¡VAMOS!';window.open('https://www.linkedin.com/in/albertocll/','_blank')}else num.textContent=n},800)});
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
-<script defer src="main.js?v=20261222c"></script>
+<script defer src="main.js?v=20261222d"></script>
 </body>
 </html>
