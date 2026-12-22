@@ -124,6 +124,61 @@ header a{display:inline;margin-left:8px}
 #reopen{right:12px;bottom:48px}
 .logolink img{height:40px;max-width:230px}
 }
+
+/* --- mejoras reunión: reclutador, panel, minimapa, guiado, PLAYER 1, HIGH SCORES --- */
+#recruit{position:fixed;top:0;left:0;right:0;height:52px;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 18px;background:rgba(10,8,24,.94);border-bottom:2px solid var(--acid)}
+#recruit .who{display:flex;align-items:baseline;gap:12px;min-width:0;white-space:nowrap}
+#recruit .who b{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:19px;letter-spacing:.03em}
+#recruit .who span{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+#recruit nav{display:flex;gap:8px;flex:none}
+#recruit nav a{text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 12px;border:1px solid #66657a;color:var(--ink)}
+#recruit nav a:hover{border-color:var(--acid);color:var(--acid)}
+#recruit nav a.cta{background:var(--acid);color:#05040a;border-color:var(--acid)}
+header{top:52px}
+#bar{top:102px}
+.card{max-height:calc(100dvh - 190px)}
+.card.proj{left:auto;right:5vw;bottom:9vh;width:min(410px,90vw);border-color:var(--pink);box-shadow:6px 6px 0 rgba(255,45,149,.25)}
+.tpl{margin-top:8px}
+.tpl dt{color:var(--acid);font-size:11px;letter-spacing:.14em;margin-top:10px}
+.tpl dd{color:#d4d2cb;font-size:13.5px;margin:2px 0 0}
+#dots{background:rgba(10,8,24,.88);border:1px solid #3a3850;padding:10px 6px 8px;gap:2px}
+#mapprog{color:var(--acid);font-size:10.5px;letter-spacing:.12em;text-align:center;padding:0 4px 6px;white-space:nowrap}
+#guide{position:fixed;right:20px;bottom:16px;z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#nextBtn{background:var(--acid);color:#05040a;border:0;padding:14px 20px;font:700 14px "Fira Code",monospace;cursor:pointer;letter-spacing:.06em;min-height:48px}
+#nextBtn:hover{box-shadow:3px 3px 0 var(--ink);transform:translate(-2px,-2px)}
+#guide a{color:var(--muted);font-size:11.5px;background:rgba(10,8,24,.85);padding:4px 8px}
+#reopen{bottom:118px}
+.p1{border:1px solid #3a3850;padding:12px 14px;margin-top:14px;background:rgba(5,4,10,.55)}
+.p1 h3{color:var(--acid);font-size:13px;letter-spacing:.16em;margin-bottom:8px}
+.p1 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12.5px}
+.p1 dt{color:var(--muted)} .p1 dd{color:var(--ink)}
+.p1 ul{margin-top:8px}
+.p1 li{padding:5px 0;font-size:12.5px}
+details.stack{border-top:1px solid #2c2a3a}
+details.stack summary{cursor:pointer;padding:11px 2px;font-weight:600;font-size:14.5px;list-style:none;min-height:44px}
+details.stack summary::-webkit-details-marker{display:none}
+details.stack summary::after{content:" +";color:var(--acid)}
+details.stack[open] summary::after{content:" –"}
+details.stack summary:hover{color:var(--acid)}
+details.stack p{font-size:13px;padding:0 2px 12px}
+details.stack a{color:var(--acid)}
+@media(max-width:700px),(pointer:coarse){
+ #recruit{padding:0 10px;height:50px}
+ #recruit .who span{display:none}
+ #recruit .who b{font-size:16px}
+ #recruit nav a{padding:9px 10px;font-size:12px}
+ #recruit nav a.hideM{display:none}
+ header{top:50px;padding:10px 12px}
+ #bar{top:96px}
+ #dots{top:112px;left:12px;padding:6px 4px 4px}
+ #mapprog{font-size:9.5px}
+ .card.proj{left:10px;right:10px;bottom:86px;width:auto}
+ .card{max-height:calc(100dvh - 250px)}
+ #guide{right:12px;bottom:12px}
+ #nextBtn{padding:14px 16px}
+ #reopen{bottom:126px;right:12px}
+ #hint{display:none}
+}
 </style>
 </head>
 <body>
@@ -131,6 +186,15 @@ header a{display:inline;margin-left:8px}
 <div class="fx scan"></div><div class="fx vig"></div><div class="fx" id="flash"></div>
 <div id="boot">CARGANDO…</div>
 
+<div id="recruit">
+ <div class="who"><b>Alberto Claros López</b><span>Desarrollador junior Java/Spring Boot y .NET</span></div>
+ <nav aria-label="Accesos para reclutadores">
+  <a href="cv-alberto-claros.pdf" download>CV</a>
+  <a class="hideM" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="hideM" href="https://github.com/albertocll" target="_blank" rel="noopener">GitHub</a>
+  <a class="cta" href="https://wa.me/34675921440" target="_blank" rel="noopener">Contactar</a>
+ </nav>
+</div>
 <header>
  <div><b>&gt;</b> ALBERTO.EXE</div>
  <div><button id="info" type="button" aria-pressed="true">INFO: SÍ</button><span id="lvl">SALA</span><a href="classic.html">versión normal</a></div>
@@ -144,6 +208,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
 <nav id="dots" aria-label="Niveles"></nav>
 <div id="cap"></div>
 <button id="reopen" type="button" hidden>VER INFO</button>
+<div id="guide"><a href="classic.html">Ver sin recorrer</a><button id="nextBtn" type="button">SIGUIENTE ▸ NIVEL 1</button></div>
 <div id="hint"><span class="hd">WASD · ↑ ↓ ← → · RATÓN PARA MIRAR (CLIC) · SHIFT CORRER · RUEDA AVANZA</span><span class="hm">DEDO IZQUIERDO: MOVERTE · DEDO DERECHO: MIRAR</span></div>
 
 <section class="card on" id="c0">
@@ -154,6 +219,20 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  <p style="color:#a9a8b3">Camina por la sala: portátil humeante, pesas, libros y mis proyectos. Entra por la pantalla de la máquina del fondo.</p>
  <button class="btn" id="coin">▶ ENTRAR EN EL JUEGO</button>
  <a class="btn o" href="classic.html">Ver versión normal</a>
+ <div class="p1">
+  <h3>▸ FICHA PLAYER 1</h3>
+  <dl>
+   <dt>Clase</dt><dd>Desarrollador junior backend y full stack</dd>
+   <dt>Formación</dt><dd>FP Superior DAM · Cesur Sevilla (2024–2026)</dd>
+   <dt>Prácticas</dt><dd>CodeArts Solutions · feb–jun 2026</dd>
+   <dt>Inglés</dt><dd>B1, preparando el B2</dd>
+  </dl>
+  <ul>
+   <li>★ 4 proyectos propios publicados, con código abierto</li>
+   <li>★ LuzVerde: 147 tests y 90 % de cobertura en el backend</li>
+   <li>★ NeonStrike2D: cuando SignalR falló en Android, cambié a WebSocket y entregué</li>
+  </ul>
+ </div>
 </section>
 
 <section class="card" id="c1">
@@ -167,40 +246,54 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
 
 <section class="card proj" id="cp0">
  <small>NIVEL 1 · PROYECTO</small><h2 class="anton">NeonStrike2D</h2>
- <p>Shooter cooperativo cyberpunk con multijugador en tiempo real.</p><p>Estado: prueba cerrada en Google Play, aún no abierto a todo el público.</p>
- <p class="tech">Unity · ASP.NET Core 9 · WebSocket</p>
- <a class="btn" href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">web</a><a class="btn o" href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">código</a>
+ <dl class="tpl">
+  <dt>QUÉ ES</dt><dd>Shooter cooperativo cyberpunk con multijugador en tiempo real.</dd>
+  <dt>STACK</dt><dd>Unity · ASP.NET Core 9 · WebSocket</dd>
+  <dt>QUÉ DEMUESTRA</dt><dd>Multijugador en tiempo real y servidor propio. Cuando SignalR falló en Android, cambié a WebSocket.</dd>
+  <dt>PRUÉBALO</dt><dd>Estado: prueba cerrada en Google Play, aún no abierto a todo el público. Web y código aquí:</dd>
+ </dl>
+ <a class="btn" href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">Web</a><a class="btn o" href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">Código</a>
 </section>
 <section class="card proj" id="cp1">
  <small>NIVEL 1 · PROYECTO</small><h2 class="anton">LuzVerde</h2>
- <p>Pegas una oferta y un semáforo te dice si aplicar o pasar. 90 % de cobertura y 147 tests en el backend.</p><p>Estado: web publicada y código abierto.</p>
- <p class="tech">Spring Boot · React Native</p>
- <a class="btn" href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">web</a><a class="btn o" href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">código</a>
+ <dl class="tpl">
+  <dt>QUÉ ES</dt><dd>Pegas una oferta de empleo y un semáforo te dice si aplicar o pasar.</dd>
+  <dt>STACK</dt><dd>Spring Boot · React Native</dd>
+  <dt>QUÉ DEMUESTRA</dt><dd>Backend con 147 tests y 90 % de cobertura.</dd>
+  <dt>PRUÉBALO</dt><dd>Web publicada y código abierto:</dd>
+ </dl>
+ <a class="btn" href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">Web</a><a class="btn o" href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">Código</a>
 </section>
 <section class="card proj" id="cp2">
  <small>NIVEL 1 · PROYECTO</small><h2 class="anton">Vitalmas</h2>
- <p>Gestión médica full stack, trabajada con pull requests.</p><p>Estado: demo en el navegador y Release v2.0.0 en GitHub.</p>
- <p class="tech">Spring Boot · React · Docker</p>
- <a class="btn" href="https://albertocll.github.io/Vitalmas/" target="_blank" rel="noopener">web</a><a class="btn o" href="https://albertocll.github.io/Vitalmas/demo/" target="_blank" rel="noopener">demo</a><a class="btn o" href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">código</a>
+ <dl class="tpl">
+  <dt>QUÉ ES</dt><dd>Gestión médica full stack: pacientes, citas y profesionales.</dd>
+  <dt>STACK</dt><dd>Spring Boot · React · Docker</dd>
+  <dt>QUÉ DEMUESTRA</dt><dd>Full stack completo, trabajado con pull requests.</dd>
+  <dt>PRUÉBALO</dt><dd>No te lo cuento. Pruébalo: demo sin registro.</dd>
+ </dl>
+ <a class="btn" href="https://albertocll.github.io/Vitalmas/" target="_blank" rel="noopener">Web</a><a class="btn" href="https://albertocll.github.io/Vitalmas/demo/" target="_blank" rel="noopener">Demo</a><a class="btn o" href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Código</a>
 </section>
 <section class="card proj" id="cp3">
  <small>NIVEL 1 · PROYECTO</small><h2 class="anton">Hot Guy Loading</h2>
- <p>App de calorías por foto: la IA reconoce cada alimento del plato. La foto se envía a Gemini o Claude solo para analizarla.</p><p>Estado: open source, web y código en GitHub.</p>
- <p class="tech">React Native · Expo · Gemini o Claude</p>
- <a class="btn" href="https://albertocll.github.io/HotGuyLoading/" target="_blank" rel="noopener">web</a><a class="btn o" href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">código</a>
+ <dl class="tpl">
+  <dt>QUÉ ES</dt><dd>App de calorías por foto: la IA reconoce cada alimento del plato.</dd>
+  <dt>STACK</dt><dd>React Native · Expo · Gemini o Claude</dd>
+  <dt>QUÉ DEMUESTRA</dt><dd>App móvil con IA. La foto se envía a Gemini o Claude solo para analizarla.</dd>
+  <dt>PRUÉBALO</dt><dd>Open source, web y código en GitHub:</dd>
+ </dl>
+ <a class="btn" href="https://albertocll.github.io/HotGuyLoading/" target="_blank" rel="noopener">Web</a><a class="btn o" href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">Código</a>
 </section>
 
 <section class="card" id="c2">
- <small>NIVEL 2</small><h2 class="anton">¿Con qué construyo?</h2>
- <p>Ranking de lo que manejo, de más a menos sólido:</p>
- <ul>
-  <li><b>1 · Java y Spring Boot</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>Backend, APIs REST, tests</span></li>
-  <li><b>2 · C# y .NET</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>ASP.NET Core, EF Core, Unity</span></li>
-  <li><b>3 · SQL y PostgreSQL</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>Modelado y consultas</span></li>
-  <li><b>4 · React y React Native</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span>TypeScript, Expo, Tailwind</span></li>
-  <li><b>5 · Git y Docker</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span>En uso diario</span></li>
-  <li><b>6 · Angular y Symfony</b><div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><span>De prácticas en CodeArts Solutions</span></li>
- </ul>
+ <small>NIVEL 2 · HIGH SCORES</small><h2 class="anton">¿Con qué construyo?</h2>
+ <p>Toca cada tecnología y mira qué construí con ella:</p>
+ <details class="stack"><summary>1 · Java y Spring Boot</summary><p>Backend, APIs REST y tests. En <a href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">LuzVerde</a> (147 tests, 90 % de cobertura) y <a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Vitalmas</a>.</p></details>
+ <details class="stack"><summary>2 · C# y .NET</summary><p>ASP.NET Core, EF Core y Unity. El servidor multijugador de <a href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">NeonStrike2D</a> va en ASP.NET Core 9 con WebSocket.</p></details>
+ <details class="stack"><summary>3 · SQL y PostgreSQL</summary><p>Modelado y consultas en el backend de mis proyectos, como <a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Vitalmas</a>.</p></details>
+ <details class="stack"><summary>4 · React y React Native</summary><p>TypeScript, Expo y Tailwind. Web de <a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Vitalmas</a> y apps móviles de <a href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">Hot Guy Loading</a> y LuzVerde.</p></details>
+ <details class="stack"><summary>5 · Git y Docker</summary><p>En uso diario: pull requests en <a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Vitalmas</a> y Docker para levantarlo.</p></details>
+ <details class="stack"><summary>6 · Angular y Symfony</summary><p>De las prácticas en <a href="https://www.codeartssolutions.com/" target="_blank" rel="noopener">CodeArts Solutions</a> (feb–jun 2026).</p></details>
 </section>
 
 <section class="card" id="c3">
@@ -311,7 +404,44 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  addEventListener('final-trap',function(){window.__finalCancel=false;cdStart()});
 })();
 </script>
+
+<script>
+(function(){
+ var stops=[
+  {label:'SALA',tp:[false,0,11.5,0]},
+  {label:'NIVEL 1',tp:[true,0,-27.7,0]},
+  {label:'NIVEL 2',tp:[true,0,-63.6,0]},
+  {label:'NIVEL 3',tp:[true,0,-83.6,0]},
+  {label:'NIVEL 4',tp:[true,0,-103.6,0]}
+ ];
+ var lvl=document.getElementById('lvl'),btn=document.getElementById('nextBtn'),dots=document.getElementById('dots');
+ var prog=document.createElement('div');prog.id='mapprog';prog.textContent='MAPA · SALA';
+ if(dots)dots.prepend(prog);
+ function current(){
+  var t=(lvl&&lvl.textContent)||'SALA';
+  var m=t.match(/NIVEL\s(\d)/); if(m)return +m[1];
+  if(t.indexOf('ENTRADA')===0)return 1;
+  return 0;
+ }
+ function syncGuide(){
+  var c=current(),n=(c+1)%stops.length;
+  prog.textContent='MAPA · '+(c===0?'SALA':'NIVEL '+c+'/4');
+  btn.textContent=n===0?'↩ VOLVER A LA SALA':'SIGUIENTE ▸ '+stops[n].label;
+ }
+ if(lvl)new MutationObserver(syncGuide).observe(lvl,{childList:true,characterData:true,subtree:true});
+ btn.addEventListener('click',function(){
+  var n=(current()+1)%stops.length,t=stops[n].tp;
+  if(window.__tp)window.__tp(t[0],t[1],t[2],t[3]);
+ });
+ syncGuide();
+ document.querySelectorAll('details.stack').forEach(function(d){
+  d.addEventListener('toggle',function(){
+   if(d.open)document.querySelectorAll('details.stack').forEach(function(o){if(o!==d)o.open=false});
+  });
+ });
+})();
+</script>
 <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
-<script defer src="main.js?v=20261223b" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
+<script defer src="main.js?v=20261223c" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
 </body>
 </html>
