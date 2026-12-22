@@ -137,11 +137,13 @@ header a{display:inline;margin-left:8px}
 header{top:52px}
 #bar{top:102px}
 .card{max-height:calc(100dvh - 190px)}
-.card.proj{left:auto;right:5vw;bottom:9vh;width:min(410px,90vw);border-color:var(--pink);box-shadow:6px 6px 0 rgba(255,45,149,.25)}
+.card.proj{left:auto;right:172px;bottom:9vh;width:min(410px,90vw);border-color:var(--pink);box-shadow:6px 6px 0 rgba(255,45,149,.25)}
 .tpl{margin-top:8px}
 .tpl dt{color:var(--acid);font-size:11px;letter-spacing:.14em;margin-top:10px}
 .tpl dd{color:#d4d2cb;font-size:13.5px;margin:2px 0 0}
-#dots{background:rgba(10,8,24,.88);border:1px solid #3a3850;padding:10px 6px 8px;gap:2px}
+#dots{background:rgba(10,8,24,.88);border:1px solid #3a3850;padding:10px 8px 8px;gap:2px}
+#dots button{width:112px}
+.card{bottom:76px}
 #mapprog{color:var(--acid);font-size:10.5px;letter-spacing:.12em;text-align:center;padding:0 4px 6px;white-space:nowrap}
 #guide{position:fixed;right:20px;bottom:16px;z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 #nextBtn{background:var(--acid);color:#05040a;border:0;padding:14px 20px;font:700 14px "Fira Code",monospace;cursor:pointer;letter-spacing:.06em;min-height:48px}
@@ -170,7 +172,12 @@ details.stack a{color:var(--acid)}
  #recruit nav a.hideM{display:none}
  header{top:50px;padding:10px 12px}
  #bar{top:96px}
- #dots{top:112px;left:12px;padding:6px 4px 4px}
+ #dots{top:112px;left:12px;padding:6px 4px 4px;flex-wrap:wrap;max-width:230px}
+ #dots button{width:40px}
+ #mapprog{flex-basis:100%;text-align:left;padding-left:6px}
+ .card{bottom:96px}
+ #cap{bottom:auto;top:196px}
+ header a{display:none}
  #mapprog{font-size:9.5px}
  .card.proj{left:10px;right:10px;bottom:86px;width:auto}
  .card{max-height:calc(100dvh - 250px)}
@@ -427,6 +434,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
   var c=current(),n=(c+1)%stops.length;
   prog.textContent='MAPA · '+(c===0?'SALA':'NIVEL '+c+'/4');
   btn.textContent=n===0?'↩ VOLVER A LA SALA':'SIGUIENTE ▸ '+stops[n].label;
+  if(dots)[...dots.querySelectorAll('button')].forEach(function(b,i){b.classList.toggle('on',i===c)});
  }
  if(lvl)new MutationObserver(syncGuide).observe(lvl,{childList:true,characterData:true,subtree:true});
  btn.addEventListener('click',function(){
@@ -442,6 +450,6 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
 })();
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
-<script defer src="main.js?v=20261223c" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
+<script defer src="main.js?v=20261223d" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
 </body>
 </html>
