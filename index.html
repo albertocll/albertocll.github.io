@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alberto Claros López · Desarrollador junior · Arcade</title>
 <meta name="description" content="Portfolio de Alberto Claros López, desarrollador junior en Sevilla. Java, Spring Boot, C# y .NET. Entra en la recreativa.">
 <meta property="og:title" content="Alberto Claros López · Portfolio">
-<meta property="og:description" content="Entra en la recreativa: tres proyectos, un stack y un desarrollador junior buscando equipo.">
-<meta property="og:image" content="profile.jpg">
+<meta property="og:description" content="Entra en la recreativa: cuatro proyectos, un stack y un desarrollador junior buscando equipo.">
+<meta property="og:url" content="https://albertocll.github.io/">
+<meta property="og:image" content="https://albertocll.github.io/profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +34,7 @@ header a:hover{color:var(--acid)}
 #dots button.on{background:var(--acid);border-color:var(--acid)}
 #cap{position:fixed;left:0;right:0;bottom:46px;text-align:center;z-index:5;color:var(--acid);font-size:13px;letter-spacing:.06em;text-shadow:0 0 6px #000,0 0 2px #000;padding:0 16px;transition:opacity .3s;opacity:0;pointer-events:none}
 #hint{position:fixed;bottom:14px;font-size:11px;padding:0 12px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--muted);letter-spacing:.1em;z-index:5;transition:opacity .4s}
-.card{position:fixed;left:5vw;bottom:9vh;max-width:min(440px,90vw);background:rgba(5,4,10,.86);border:2px solid var(--acid);padding:22px 24px;z-index:4;opacity:0;transform:translateY(14px);pointer-events:none;transition:.45s;box-shadow:6px 6px 0 rgba(212,255,58,.25)}
+.card{position:fixed;left:5vw;bottom:9vh;max-width:min(440px,90vw);background:rgba(16,12,34,.88);border:2px solid var(--acid);padding:22px 24px;z-index:4;opacity:0;transform:translateY(14px);pointer-events:none;transition:.45s;box-shadow:6px 6px 0 rgba(212,255,58,.25)}
 .card.on{opacity:1;transform:none;pointer-events:auto}
 .card small{color:var(--acid);font-size:12px;letter-spacing:.12em}
 .card h1,.card h2{font-size:40px;line-height:1;margin:6px 0 10px}
@@ -86,6 +87,43 @@ body.noinfo .card:not(#c0),body.noinfo #cap{display:none!important}
 .logolink .tap{font-size:11px;letter-spacing:.08em;color:#55555e;white-space:nowrap}
 .logolink.dark{background:#0a0a23}
 .card .tech{color:var(--acid);font-size:13px;letter-spacing:.04em}
+
+/* --- arreglos P0 --- */
+header{background:linear-gradient(rgba(10,8,24,.6),transparent);text-shadow:0 1px 4px #000}
+#hint{text-shadow:0 1px 4px #000}
+html,body{background:#141126}
+.scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px)}
+.vig{background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.32) 100%)}
+:focus-visible{outline:3px solid var(--acid);outline-offset:2px}
+.card{scrollbar-width:thin;scrollbar-color:var(--acid) transparent;visibility:hidden;transition:opacity .45s,transform .45s,visibility 0s .45s;max-height:calc(100dvh - 130px);overflow-y:auto;padding-right:24px}
+.card.on{visibility:visible;transition:opacity .45s,transform .45s}
+.card .x{position:sticky;top:0;float:right;width:44px;height:44px;font-size:28px;margin:0 0 8px 12px;background:rgba(10,8,24,.94)}
+#dots{gap:2px}
+#dots button{width:44px;height:44px;background:transparent;border:0;position:relative;color:var(--muted);font:11px "Fira Code",monospace}
+#dots button::before{content:"";position:absolute;right:14px;top:50%;width:12px;height:12px;transform:translateY(-50%);background:#141126;border:2px solid #9a98ad}
+#dots button::after{content:attr(data-label);position:absolute;right:34px;top:50%;transform:translateY(-50%);white-space:nowrap;letter-spacing:.08em;text-shadow:0 0 6px #000}
+#dots button.on{color:var(--acid);background:transparent;border-color:transparent}
+#dots button.on::before{background:var(--acid);border-color:var(--acid)}
+.logolink img{height:42px;max-width:260px}
+#c3 .logolink{padding:10px 14px}
+#reopen{position:fixed;right:20px;bottom:52px;z-index:7;background:rgba(10,8,24,.94);color:var(--acid);border:2px solid var(--acid);padding:12px 18px;font:600 13px "Fira Code",monospace;cursor:pointer;letter-spacing:.08em}
+#reopen[hidden]{display:none}
+.backbtn{display:block;background:none;border:0;color:var(--muted);font:600 13px "Fira Code",monospace;padding:8px 0 0;cursor:pointer;text-decoration:underline}
+.backbtn:hover{color:var(--acid)}
+#boot.fail{opacity:1;pointer-events:auto;flex-direction:column;gap:18px;text-align:center;padding:24px;letter-spacing:.04em;line-height:1.6}
+#boot.fail a{color:#05040a;background:var(--acid);padding:12px 20px;text-decoration:none;font-weight:600}
+@media(max-width:700px),(pointer:coarse){
+.scan{display:none}
+.vig{background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.25) 100%)}
+header a{display:inline;margin-left:8px}
+.card{max-height:calc(100dvh - 180px)}
+#dots{gap:0}
+#dots button{width:40px;height:40px}
+#dots button::before{right:50%;transform:translate(50%,-50%)}
+#dots button::after{content:attr(data-short);display:block;right:50%;top:auto;bottom:-3px;transform:translateX(50%);font-size:8px}
+#reopen{right:12px;bottom:48px}
+.logolink img{height:40px;max-width:230px}
+}
 </style>
 </head>
 <body>
@@ -98,13 +136,14 @@ body.noinfo .card:not(#c0),body.noinfo #cap{display:none!important}
  <div><button id="info" type="button" aria-pressed="true">INFO: SÍ</button><span id="lvl">SALA</span><a href="classic.html">versión normal</a></div>
 </header>
 <script>
-(function(){var b=document.getElementById('info');function set(on){document.body.classList.toggle('noinfo',!on);b.textContent=on?'INFO: SÍ':'INFO: NO';b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('info',on?'1':'0')}catch(e){}}
-var on=true;try{on=localStorage.getItem('info')!=='0'}catch(e){}set(on);
+(function(){var b=document.getElementById('info');function set(on){document.body.classList.toggle('noinfo',!on);b.textContent=on?'INFO: SÍ':'INFO: NO';b.setAttribute('aria-pressed',on?'true':'false')}
+set(true);
 b.addEventListener('click',function(e){e.stopPropagation();set(document.body.classList.contains('noinfo'))});})();
 </script>
 <div id="bar"><i></i></div>
 <nav id="dots" aria-label="Niveles"></nav>
 <div id="cap"></div>
+<button id="reopen" type="button" hidden>VER INFO</button>
 <div id="hint"><span class="hd">WASD · ↑ ↓ ← → · RATÓN PARA MIRAR (CLIC) · SHIFT CORRER · RUEDA AVANZA</span><span class="hm">DEDO IZQUIERDO: MOVERTE · DEDO DERECHO: MIRAR</span></div>
 
 <section class="card on" id="c0">
@@ -118,7 +157,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
 </section>
 
 <section class="card" id="c1">
- <small>LEVEL 1</small><h2 class="anton">¿Qué desarrollo?</h2>
+ <small>NIVEL 1</small><h2 class="anton">¿Qué desarrollo?</h2>
  <p>Toca una tarjeta flotante o elige proyecto:</p>
  <button class="projbtn" data-proj="0">NeonStrike2D<span>Unity · ASP.NET Core 9 · WebSocket</span></button>
  <button class="projbtn" data-proj="1">LuzVerde<span>Spring Boot · React Native</span></button>
@@ -127,26 +166,26 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
 </section>
 
 <section class="card proj" id="cp0">
- <small>LEVEL 1 · PROYECTO</small><h2 class="anton">NeonStrike2D</h2>
- <p>Shooter cooperativo cyberpunk con multijugador en tiempo real. En prueba cerrada en Google Play.</p>
+ <small>NIVEL 1 · PROYECTO</small><h2 class="anton">NeonStrike2D</h2>
+ <p>Shooter cooperativo cyberpunk con multijugador en tiempo real.</p><p>Estado: prueba cerrada en Google Play, aún no abierto a todo el público.</p>
  <p class="tech">Unity · ASP.NET Core 9 · WebSocket</p>
  <a class="btn" href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">web</a><a class="btn o" href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">código</a>
 </section>
 <section class="card proj" id="cp1">
- <small>LEVEL 1 · PROYECTO</small><h2 class="anton">LuzVerde</h2>
- <p>Pegas una oferta y un semáforo te dice si aplicar o pasar. 94 % de cobertura de tests en el backend.</p>
+ <small>NIVEL 1 · PROYECTO</small><h2 class="anton">LuzVerde</h2>
+ <p>Pegas una oferta y un semáforo te dice si aplicar o pasar. 90 % de cobertura y 147 tests en el backend.</p><p>Estado: web publicada y código abierto.</p>
  <p class="tech">Spring Boot · React Native</p>
  <a class="btn" href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">web</a><a class="btn o" href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">código</a>
 </section>
 <section class="card proj" id="cp2">
- <small>LEVEL 1 · PROYECTO</small><h2 class="anton">Vitalmas</h2>
- <p>Gestión médica full stack, Release v2.0.0 publicada en GitHub.</p>
+ <small>NIVEL 1 · PROYECTO</small><h2 class="anton">Vitalmas</h2>
+ <p>Gestión médica full stack, trabajada con pull requests.</p><p>Estado: demo en el navegador y Release v2.0.0 en GitHub.</p>
  <p class="tech">Spring Boot · React · Docker</p>
  <a class="btn" href="https://albertocll.github.io/Vitalmas/" target="_blank" rel="noopener">web</a><a class="btn o" href="https://albertocll.github.io/Vitalmas/demo/" target="_blank" rel="noopener">demo</a><a class="btn o" href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">código</a>
 </section>
 <section class="card proj" id="cp3">
- <small>LEVEL 1 · PROYECTO</small><h2 class="anton">Hot Guy Loading</h2>
- <p>App de calorías por foto: la IA reconoce cada alimento del plato. Open source.</p>
+ <small>NIVEL 1 · PROYECTO</small><h2 class="anton">Hot Guy Loading</h2>
+ <p>App de calorías por foto: la IA reconoce cada alimento del plato. La foto se envía a Gemini o Claude solo para analizarla.</p><p>Estado: open source, web y código en GitHub.</p>
  <p class="tech">React Native · Expo · Gemini o Claude</p>
  <a class="btn" href="https://albertocll.github.io/HotGuyLoading/" target="_blank" rel="noopener">web</a><a class="btn o" href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">código</a>
 </section>
@@ -155,7 +194,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  <small>NIVEL 2</small><h2 class="anton">¿Con qué construyo?</h2>
  <p>Ranking de lo que manejo, de más a menos sólido:</p>
  <ul>
-  <li><b>1 · Java y Spring Boot</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span>Backend, APIs REST, tests</span></li>
+  <li><b>1 · Java y Spring Boot</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>Backend, APIs REST, tests</span></li>
   <li><b>2 · C# y .NET</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>ASP.NET Core, EF Core, Unity</span></li>
   <li><b>3 · SQL y PostgreSQL</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>Modelado y consultas</span></li>
   <li><b>4 · React y React Native</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span>TypeScript, Expo, Tailwind</span></li>
@@ -167,48 +206,109 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
 <section class="card" id="c3">
  <small>NIVEL 3</small><h2 class="anton">¿Cuál es mi recorrido?</h2>
  <ul>
-  <li><b>2023 · freeCodeCamp</b><span>Algoritmos de JavaScript y Scientific Computing with Python. Así empecé.</span><br><a class="logolink dark" href="https://www.freecodecamp.org/" target="_blank" rel="noopener" aria-label="freeCodeCamp, pulsa aquí"><img src="logo-freecodecamp.svg" alt="freeCodeCamp"><span class="tap" style="color:#d0d0d5">pulsa aquí</span></a></li>
-  <li><b>2023 · Programación Full Web Stack</b><span>Adecco, Red.es y Core Networks.</span><br><a class="logolink" href="https://www.corenetworks.es/" target="_blank" rel="noopener" aria-label="Core Networks, pulsa aquí"><img src="logo-corenetworks.svg" alt="Core Networks"><span class="tap">pulsa aquí</span></a></li>
-  <li><b>2024 – 2026 · DAM en Cesur Sevilla</b><span>Desarrollo de Aplicaciones Multiplataforma. TFG con un 10.</span></li>
-  <li><b>2025 – 2026 · Prácticas dual</b><span>CodeArts Solutions. Symfony y Angular.</span><br><a class="logolink" href="https://www.codeartssolutions.com/" target="_blank" rel="noopener" aria-label="CodeArts Solutions, pulsa aquí"><img src="logo-codearts.svg" alt="CodeArts Solutions"><span class="tap">pulsa aquí</span></a></li>
+  <li><b>2023 · freeCodeCamp</b><span>Algoritmos de JavaScript y Scientific Computing with Python. Así empecé.</span><br><a class="logolink dark" href="https://www.freecodecamp.org/" target="_blank" rel="noopener" aria-label="Ir a freeCodeCamp (sitio web)"><img src="logo-freecodecamp.svg" alt="freeCodeCamp"></a></li>
+  <li><b>2023 · Programación Full Web Stack</b><span>Adecco, Red.es y Core Networks.</span><br><a class="logolink" href="https://www.corenetworks.es/" target="_blank" rel="noopener" aria-label="Ir a Core Networks (sitio web)"><img src="logo-corenetworks.svg" alt="Core Networks"></a></li>
+  <li><b>2024 – 2026 · DAM en Cesur Sevilla</b><span>Desarrollo de Aplicaciones Multiplataforma.</span></li>
+  <li><b>Feb – jun 2026 · Prácticas</b><span>CodeArts Solutions. Symfony y Angular.</span><br><a class="logolink" href="https://www.codeartssolutions.com/" target="_blank" rel="noopener" aria-label="Ir a CodeArts Solutions (sitio web)"><img src="logo-codearts.svg" alt="CodeArts Solutions"></a></li>
   <li><b>Antes · Trabajo con personas</b><span>Ocio al aire libre, campamentos y cuidado directo.</span></li>
-  <li><b>Hoy</b><span>Preparo el Cambridge B1, me formo en ingeniería de datos y busco mi primer equipo.</span></li>
+  <li><b>Hoy</b><span>Inglés B1, preparando el B2, y busco mi primer equipo.</span></li>
  </ul>
 </section>
 
 <section class="card" id="c4">
  <small>NIVEL 4</small><h2 class="anton">¿Cómo empecé?</h2>
  <p>Empecé en 2023 con freeCodeCamp y no he parado: DAM, prácticas y proyectos propios. ¿Hablamos de tu equipo?</p>
- <button class="btn" id="countdown">▶ ACTIVAR CUENTA ATRÁS</button><span id="cdnum" class="anton" style="font-size:34px;color:var(--acid);vertical-align:middle"></span>
+ <button class="btn" id="countdown">▶ CUENTA ATRÁS A LINKEDIN</button><span id="cdnum" class="anton" aria-live="polite" style="font-size:34px;color:var(--acid);vertical-align:middle"></span>
  <p>Si buscas a alguien que termine lo que empieza, escríbeme.</p>
  <a class="btn" href="mailto:albertoclaroslaboral@gmail.com">▶ Correo</a>
  <a class="btn o" href="cv-alberto-claros.pdf" download>CV</a>
- <a class="btn o" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a>
+ <a class="btn o" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn directo</a>
  <a class="btn o" href="https://github.com/albertocll" target="_blank" rel="noopener">GitHub</a>
 </section>
 
 <script>
 (function(){
- document.querySelectorAll('.card').forEach(function(card){
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var reopen=document.getElementById('reopen');
+ var lastClosed=null;
+ function sync(){
+  cards.forEach(function(card){
+   var visible=card.classList.contains('on')&&!card.classList.contains('closed')&&!(document.body.classList.contains('noinfo')&&card.id!=='c0');
+   card.inert=!visible;
+   card.setAttribute('aria-hidden',visible?'false':'true');
+   if(!visible&&card.contains(document.activeElement))document.activeElement.blur();
+  });
+ }
+ var prevOn=new Set(cards.filter(function(c){return c.classList.contains('on')}).map(function(c){return c.id}));
+ function onClassChange(){
+  var nowOn=cards.filter(function(c){return c.classList.contains('on')});
+  var gained=nowOn.filter(function(c){return !prevOn.has(c.id)});
+  var gainedProj=gained.some(function(c){return c.classList.contains('proj')});
+  var gainedZone=gained.some(function(c){return !c.classList.contains('proj')});
+  if(gainedProj){var c1=document.getElementById('c1');if(c1)c1.classList.remove('on')}
+  if(gainedZone){
+   cards.forEach(function(c){if(c.classList.contains('proj'))c.classList.remove('on')});
+   if(lastClosed&&gained.some(function(c){return c.id!==lastClosed})){reopen.hidden=true;lastClosed=null}
+  }
+  prevOn=new Set(cards.filter(function(c){return c.classList.contains('on')}).map(function(c){return c.id}));
+  sync();
+ }
+ var obs=new MutationObserver(onClassChange);
+ cards.forEach(function(card){
   var x=document.createElement('button');
   x.className='x';x.type='button';x.textContent='\u00D7';x.setAttribute('aria-label','Cerrar panel');
-  x.addEventListener('click',function(e){e.stopPropagation();card.classList.add('closed');card.classList.remove('on')});
-  card.appendChild(x);
-  new MutationObserver(function(){if(card.classList.contains('on')&&card.classList.contains('closed'))card.classList.remove('closed')}).observe(card,{attributes:true,attributeFilter:['class']});
+  x.addEventListener('click',function(e){e.stopPropagation();card.classList.add('closed');card.classList.remove('on');lastClosed=card.id;reopen.hidden=false;sync()});
+  card.prepend(x);
+  obs.observe(card,{attributes:true,attributeFilter:['class']});
+ });
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+ reopen.addEventListener('click',function(){
+  var card=lastClosed&&document.getElementById(lastClosed);
+  if(card){card.classList.remove('closed');card.classList.add('on')}
+  reopen.hidden=true;lastClosed=null;sync();
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){var open=cards.filter(function(c){return c.classList.contains('on')&&!c.classList.contains('closed')});if(open.length)open[open.length-1].querySelector('.x').click()}
  });
  window.__openProject=function(i){
-  document.querySelectorAll('.card.proj').forEach(function(c){c.classList.remove('on','closed')});
+  cards.forEach(function(c){if(c.classList.contains('proj')||c.id==='c1')c.classList.remove('on','closed')});
   var c=document.getElementById('cp'+i);
   if(c){c.classList.remove('closed');c.classList.add('on')}
+  reopen.hidden=true;lastClosed=null;sync();
  };
  document.querySelectorAll('.projbtn').forEach(function(b){
   b.addEventListener('click',function(){window.__openProject(+b.dataset.proj)});
  });
+ document.querySelectorAll('.card.proj').forEach(function(card){
+  var back=document.createElement('button');
+  back.className='backbtn';back.type='button';back.textContent='\u2190 Volver a proyectos';
+  back.addEventListener('click',function(){card.classList.remove('on');var c1=document.getElementById('c1');c1.classList.remove('closed');c1.classList.add('on');sync()});
+  card.appendChild(back);
+ });
+ sync();
+ // Watchdog: arranque lento, error de script o contexto WebGL perdido
+ var failed=false;
+ window.__bootFail=function(msg){
+  if(failed)return;failed=true;
+  var boot=document.getElementById('boot');
+  boot.classList.remove('off');boot.classList.add('fail');
+  boot.innerHTML='<div>'+(msg||'La versión arcade no ha podido cargar.')+'</div><a href="classic.html">Ver versión normal</a><a href="index.html">Reintentar</a>';
+ };
+ setTimeout(function(){if(!window.__booted)window.__bootFail('La versión arcade está tardando demasiado en cargar.')},7000);
+ window.addEventListener('error',function(e){if(!window.__booted&&e.filename&&e.filename.indexOf('main.js')!==-1)window.__bootFail('La versión arcade ha fallado al cargar.')});
+ var gl=document.getElementById('gl');
+ if(gl)gl.addEventListener('webglcontextlost',function(e){e.preventDefault();window.__bootFail('Se ha perdido el contexto gráfico (WebGL).')});
+ // Cuenta atrás a LinkedIn: cancelable y reactivable
+ var cd=document.getElementById('countdown'),num=document.getElementById('cdnum'),iv=null;
+ function cdReset(label){if(iv)clearInterval(iv);iv=null;cd.textContent=label||'\u25B6 CUENTA ATR\u00C1S A LINKEDIN'}
+ if(cd)cd.addEventListener('click',function(){
+  if(iv){cdReset();num.textContent='';return}
+  var n=5;num.textContent=n;cd.textContent='\u2715 CANCELAR CUENTA ATR\u00C1S';
+  iv=setInterval(function(){n--;if(n<=0){cdReset();num.textContent='\u00A1VAMOS!';window.open('https://www.linkedin.com/in/albertocll/','_blank')}else num.textContent=n},800);
+ });
 })();
-var cd=document.getElementById('countdown');
- if(cd)cd.addEventListener('click',function(){var n=5,num=document.getElementById('cdnum');cd.disabled=true;num.textContent=n;var iv=setInterval(function(){n--;if(n<=0){clearInterval(iv);num.textContent='¡VAMOS!';window.open('https://www.linkedin.com/in/albertocll/','_blank')}else num.textContent=n},800)});
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
-<script defer src="main.js?v=20261222d"></script>
+<script defer src="main.js?v=20261223a" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
 </body>
 </html>

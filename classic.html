@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alberto Claros López · Desarrollador junior</title>
-<meta name="description" content="Desarrollador junior en Sevilla. Java, Spring Boot, C# y .NET. Tres proyectos publicados. Busco mi primer equipo.">
+<meta name="description" content="Desarrollador junior en Sevilla. Java, Spring Boot, C# y .NET. Cuatro proyectos. Busco mi primer equipo.">
 <meta property="og:title" content="Alberto Claros López · Desarrollador junior">
-<meta property="og:description" content="Entreno código como entreno fuerza: todos los días. Tres proyectos publicados.">
-<meta property="og:image" content="profile.jpg">
+<meta property="og:description" content="Entreno código como entreno fuerza: todos los días. Cuatro proyectos.">
+<meta property="og:url" content="https://albertocll.github.io/classic.html">
+<meta property="og:image" content="https://albertocll.github.io/profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -77,47 +78,56 @@ footer{padding:40px 0 48px;text-align:center;font:12.5px "Fira Code",monospace;c
 .logolink.dark{background:#0a0a23}
 @media(max-width:860px){.hero,.two{grid-template-columns:1fr}.photo{max-width:260px}.hud{grid-template-columns:1fr 1fr}.hud div:nth-child(2){border-right:none}.hud div:nth-child(-n+2){border-bottom:1px solid var(--line)}.grid3,.next{grid-template-columns:1fr}nav div{display:none}.bar{grid-template-columns:120px 1fr 70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* --- arreglos P0 --- */
+:focus-visible{outline:3px solid var(--acid);outline-offset:2px}
+.logolink img{height:42px;max-width:260px}
+@media(max-width:860px){
+nav .wrap{height:auto;min-height:58px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:8px}
+nav div{display:flex;gap:14px;flex-wrap:wrap}
+.logolink img{height:40px;max-width:230px}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><span><b>&gt;</b> alberto.claros</span><div><a href="#misiones">¿qué desarrollo?</a><a href="#stack">stack</a><a href="#log">trayectoria</a><a href="#contacto">contacto</a></div></div></nav>
+<nav><div class="wrap"><span><b>&gt;</b> alberto.claros</span><div><a href="index.html">versión arcade</a><a href="#misiones">¿qué desarrollo?</a><a href="#stack">stack</a><a href="#log">trayectoria</a><a href="#contacto">contacto</a></div></div></nav>
 
 <div class="wrap">
  <header class="hero">
   <div>
    <span class="live"><i></i>DISPONIBLE · SEVILLA · MÁLAGA · MADRID · REMOTO</span>
-   <h1 class="anton">Alberto<br><span>Claros</span></h1>
+   <h1 class="anton">Alberto<br><span>Claros</span> López</h1>
    <p class="tag">Desarrollador junior backend y full stack. Entreno código como entreno fuerza: todos los días y sin atajos.</p>
   </div>
   <div class="photo"><img src="profile.jpg" alt="Alberto Claros López"></div>
  </header>
 
  <div class="hud">
-  <div><b>4</b><span>Proyectos publicados</span></div>
-  <div><b>94%</b><span>Cobertura de tests en el backend de LuzVerde</span></div>
+  <div><b>4</b><span>Proyectos</span></div>
+  <div><b>90%</b><span>Cobertura y 147 tests en el backend de LuzVerde</span></div>
   <div><b>5</b><span>Días de fuerza por semana</span></div>
-  <div><b>B1</b><span>Inglés, en preparación</span></div>
+  <div><b>B1</b><span>Inglés, preparando el B2</span></div>
  </div>
 
  <section id="misiones">
   <span class="k">// ¿qué desarrollo?</span>
   <h2 class="anton">Lo que he construido</h2>
-  <p class="sub">Cuatro proyectos reales, publicados y con código abierto. Lo que empiezo, lo termino.</p>
+  <p class="sub">Cuatro proyectos reales con código abierto, cada uno en su estado. Lo que empiezo, lo termino.</p>
   <div class="grid3">
    <article class="q"><small>MISIÓN 01 · VIDEOJUEGO</small><h3 class="anton">NeonStrike2D</h3>
-    <p>Shooter cooperativo cyberpunk 2D con multijugador online en tiempo real, amigos, invitaciones y ranking. Cliente en Unity y backend propio. En prueba cerrada en Google Play.</p>
+    <p>Shooter cooperativo cyberpunk 2D con multijugador online en tiempo real, amigos, invitaciones y ranking. Cliente en Unity y backend propio.</p><p>Estado: prueba cerrada en Google Play, aún no abierto a todo el público.</p>
     <div class="st">Unity 6 · C# · ASP.NET Core 9 · WebSocket · PostgreSQL</div>
     <div class="lk"><a href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">Web</a><a href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">Código</a></div></article>
    <article class="q"><small>MISIÓN 02 · APP ANDROID</small><h3 class="anton">LuzVerde</h3>
-    <p>Pegas una oferta de empleo y un semáforo te dice si aplicar o pasar, con los motivos. Backend con tests y app móvil.</p>
+    <p>Pegas una oferta de empleo y un semáforo te dice si aplicar o pasar, con los motivos. Backend con 90 % de cobertura y 147 tests, y app móvil.</p><p>Estado: web publicada y código abierto.</p>
     <div class="st">Spring Boot 3 · PostgreSQL · React Native</div>
     <div class="lk"><a href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">Web</a><a href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">Código</a></div></article>
    <article class="q"><small>MISIÓN 03 · FULL STACK</small><h3 class="anton">Vitalmas</h3>
-    <p>Aplicación de gestión médica completa, trabajada con pull requests. Release v2.0.0 publicada en GitHub.</p>
+    <p>Aplicación de gestión médica full stack, trabajada con pull requests.</p><p>Estado: demo en el navegador y Release v2.0.0 en GitHub.</p>
     <div class="st">Spring Boot · React · PostgreSQL · Docker</div>
     <div class="lk"><a href="https://albertocll.github.io/Vitalmas/" target="_blank" rel="noopener">Web</a><a href="https://albertocll.github.io/Vitalmas/demo/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Código</a></div></article>
    <article class="q"><small>MISIÓN 04 · APP ANDROID</small><h3 class="anton">Hot Guy Loading</h3>
-    <p>Le haces una foto al plato y la IA reconoce cada alimento y calcula kcal y proteína. Todo se queda en el móvil. Open source.</p>
+    <p>Le haces una foto al plato y la IA reconoce cada alimento y calcula kcal y proteína. La foto se envía a Gemini o Claude solo para analizarla.</p><p>Estado: open source, web y APK en GitHub.</p>
     <div class="st">React Native · Expo · TypeScript · Gemini / Claude</div>
     <div class="lk"><a href="https://albertocll.github.io/HotGuyLoading/" target="_blank" rel="noopener">Web y APK</a><a href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">Código</a></div></article>
   </div>
@@ -140,10 +150,10 @@ footer{padding:40px 0 48px;text-align:center;font:12.5px "Fira Code",monospace;c
    <h2 class="anton">Historial</h2>
    <p class="sub">Del trabajo con personas al código.</p>
    <ul class="log">
-    <li><small>FEB – JUN 2026</small><b>Prácticas full stack</b><span>CodeArts Solutions · Symfony y Angular</span><br><a class="logolink" href="https://www.codeartssolutions.com/" target="_blank" rel="noopener" aria-label="CodeArts Solutions, pulsa aquí"><img src="logo-codearts.svg" alt="CodeArts Solutions"><span class="tap">pulsa aquí</span></a></li>
+    <li><small>FEB – JUN 2026</small><b>Prácticas full stack</b><span>CodeArts Solutions · Symfony y Angular</span><br><a class="logolink" href="https://www.codeartssolutions.com/" target="_blank" rel="noopener" aria-label="Ir a CodeArts Solutions (sitio web)"><img src="logo-codearts.svg" alt="CodeArts Solutions"></a></li>
     <li><small>2024 – 2026</small><b>DAM · Cesur Sevilla</b><span>Desarrollo de Aplicaciones Multiplataforma</span></li>
-    <li><small>2023</small><b>Programación Full Web Stack</b><span>Adecco, Red.es y Core Networks</span><br><a class="logolink" href="https://www.corenetworks.es/" target="_blank" rel="noopener" aria-label="Core Networks, pulsa aquí"><img src="logo-corenetworks.svg" alt="Core Networks"><span class="tap">pulsa aquí</span></a></li>
-    <li><small>2023</small><b>freeCodeCamp</b><span>Algoritmos de JavaScript y Scientific Computing with Python. Así empecé.</span><br><a class="logolink dark" href="https://www.freecodecamp.org/" target="_blank" rel="noopener" aria-label="freeCodeCamp, pulsa aquí"><img src="logo-freecodecamp.svg" alt="freeCodeCamp"><span class="tap" style="color:#d0d0d5">pulsa aquí</span></a></li>
+    <li><small>2023</small><b>Programación Full Web Stack</b><span>Adecco, Red.es y Core Networks</span><br><a class="logolink" href="https://www.corenetworks.es/" target="_blank" rel="noopener" aria-label="Ir a Core Networks (sitio web)"><img src="logo-corenetworks.svg" alt="Core Networks"></a></li>
+    <li><small>2023</small><b>freeCodeCamp</b><span>Algoritmos de JavaScript y Scientific Computing with Python. Así empecé.</span><br><a class="logolink dark" href="https://www.freecodecamp.org/" target="_blank" rel="noopener" aria-label="Ir a freeCodeCamp (sitio web)"><img src="logo-freecodecamp.svg" alt="freeCodeCamp"></a></li>
     <li><small>ANTES</small><b>Trabajo con personas</b><span>Ocio al aire libre, campamentos y cuidado directo de personas mayores, adolescentes y personas con discapacidad</span></li>
    </ul>
   </div>
@@ -153,9 +163,9 @@ footer{padding:40px 0 48px;text-align:center;font:12.5px "Fira Code",monospace;c
   <span class="k">// siguiente nivel</span>
   <h2 class="anton">En lo que estoy</h2>
   <div class="next" style="margin-top:24px">
-   <div><b>Inglés</b><span>Preparando el Cambridge B1.</span></div>
-   <div><b>Ingeniería de datos</b><span>Formándome por mi cuenta, con una especialización.</span></div>
-   <div><b>Automatización de pruebas</b><span>Curso de Selenium con Java.</span></div>
+   <div><b>Inglés</b><span>B1, preparando el B2.</span></div>
+   <div><b>NeonStrike2D</b><span>En prueba cerrada en Google Play.</span></div>
+   <div><b>Primer equipo</b><span>Busco mi primer puesto como desarrollador.</span></div>
   </div>
  </section>
 
@@ -167,7 +177,7 @@ footer{padding:40px 0 48px;text-align:center;font:12.5px "Fira Code",monospace;c
   <a class="btn o" href="cv-alberto-claros.pdf" download>Descargar CV</a>
   <a class="btn o" href="cv-alberto-claros-ats.pdf" download>CV en texto (ATS)</a>
  </div>
- <footer>Hecho en Sevilla · sin atajos</footer>
+ <footer>Hecho en Sevilla · sin atajos · <a href="index.html">versión arcade</a></footer>
 </div>
 </body>
 </html>
