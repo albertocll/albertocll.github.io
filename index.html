@@ -158,7 +158,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
 
 <section class="card" id="c1">
  <small>NIVEL 1</small><h2 class="anton">¿Qué desarrollo?</h2>
- <p>Toca una tarjeta flotante o elige proyecto:</p>
+ <p>Entra en la habitación de cada proyecto o elige aquí:</p>
  <button class="projbtn" data-proj="0">NeonStrike2D<span>Unity · ASP.NET Core 9 · WebSocket</span></button>
  <button class="projbtn" data-proj="1">LuzVerde<span>Spring Boot · React Native</span></button>
  <button class="projbtn" data-proj="2">Vitalmas<span>Spring Boot · React · Docker</span></button>
@@ -208,7 +208,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  <ul>
   <li><b>2023 · freeCodeCamp</b><span>Algoritmos de JavaScript y Scientific Computing with Python. Así empecé.</span><br><a class="logolink dark" href="https://www.freecodecamp.org/" target="_blank" rel="noopener" aria-label="Ir a freeCodeCamp (sitio web)"><img src="logo-freecodecamp.svg" alt="freeCodeCamp"></a></li>
   <li><b>2023 · Programación Full Web Stack</b><span>Adecco, Red.es y Core Networks.</span><br><a class="logolink" href="https://www.corenetworks.es/" target="_blank" rel="noopener" aria-label="Ir a Core Networks (sitio web)"><img src="logo-corenetworks.svg" alt="Core Networks"></a></li>
-  <li><b>2024 – 2026 · DAM en Cesur Sevilla</b><span>Desarrollo de Aplicaciones Multiplataforma.</span></li>
+  <li><b>2024 – 2026 · DAM en Cesur Sevilla</b><span>Desarrollo de Aplicaciones Multiplataforma.</span><br><a class="logolink" href="https://www.cesurformacion.com/" target="_blank" rel="noopener" aria-label="Ir a Cesur (sitio web)"><img src="logo-cesur.svg" alt="Cesur"></a></li>
   <li><b>Feb – jun 2026 · Prácticas</b><span>CodeArts Solutions. Symfony y Angular.</span><br><a class="logolink" href="https://www.codeartssolutions.com/" target="_blank" rel="noopener" aria-label="Ir a CodeArts Solutions (sitio web)"><img src="logo-codearts.svg" alt="CodeArts Solutions"></a></li>
   <li><b>Antes · Trabajo con personas</b><span>Ocio al aire libre, campamentos y cuidado directo.</span></li>
   <li><b>Hoy</b><span>Inglés B1, preparando el B2, y busco mi primer equipo.</span></li>
@@ -222,6 +222,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  <p>Si buscas a alguien que termine lo que empieza, escríbeme.</p>
  <a class="btn" href="mailto:albertoclaroslaboral@gmail.com">▶ Correo</a>
  <a class="btn o" href="cv-alberto-claros.pdf" download>CV</a>
+ <a class="btn" href="https://wa.me/34675921440" target="_blank" rel="noopener">WhatsApp · 675 92 14 40</a>
  <a class="btn o" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn directo</a>
  <a class="btn o" href="https://github.com/albertocll" target="_blank" rel="noopener">GitHub</a>
 </section>
@@ -298,17 +299,19 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  window.addEventListener('error',function(e){if(!window.__booted&&e.filename&&e.filename.indexOf('main.js')!==-1)window.__bootFail('La versión arcade ha fallado al cargar.')});
  var gl=document.getElementById('gl');
  if(gl)gl.addEventListener('webglcontextlost',function(e){e.preventDefault();window.__bootFail('Se ha perdido el contexto gráfico (WebGL).')});
- // Cuenta atrás a LinkedIn: cancelable y reactivable
+ // Cuenta atrás final: la activa la trampa del suelo (evento final-trap) o el botón
  var cd=document.getElementById('countdown'),num=document.getElementById('cdnum'),iv=null;
- function cdReset(label){if(iv)clearInterval(iv);iv=null;cd.textContent=label||'\u25B6 CUENTA ATR\u00C1S A LINKEDIN'}
- if(cd)cd.addEventListener('click',function(){
-  if(iv){cdReset();num.textContent='';return}
+ function cdReset(label){if(iv)clearInterval(iv);iv=null;cd.textContent=label||'\u25B6 CUENTA ATR\u00C1S A WHATSAPP Y LINKEDIN'}
+ function cdStart(){
+  if(iv)return;
   var n=5;num.textContent=n;cd.textContent='\u2715 CANCELAR CUENTA ATR\u00C1S';
-  iv=setInterval(function(){n--;if(n<=0){cdReset();num.textContent='\u00A1VAMOS!';window.open('https://www.linkedin.com/in/albertocll/','_blank')}else num.textContent=n},800);
- });
+  iv=setInterval(function(){n--;if(n<=0){cdReset();num.textContent='\u00A1VAMOS!';window.open('https://www.linkedin.com/in/albertocll/','_blank');location.href='https://wa.me/34675921440'}else num.textContent=n},1000);
+ }
+ if(cd)cd.addEventListener('click',function(){if(iv){cdReset();num.textContent='';window.__finalCancel=true;return}window.__finalCancel=false;cdStart()});
+ addEventListener('final-trap',function(){window.__finalCancel=false;cdStart()});
 })();
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
-<script defer src="main.js?v=20261223a" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
+<script defer src="main.js?v=20261223b" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
 </body>
 </html>
