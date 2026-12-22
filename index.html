@@ -16,7 +16,7 @@
 html,body{height:100%;overflow:hidden;background:#05040a;color:var(--ink);font:15px/1.55 "Fira Code",ui-monospace,monospace}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .fx{position:fixed;inset:0;pointer-events:none}
-.scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
 .vig{background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
 #flash{background:#fff;opacity:0}
 a{color:inherit}
@@ -209,6 +209,6 @@ var cd=document.getElementById('countdown');
  if(cd)cd.addEventListener('click',function(){var n=5,num=document.getElementById('cdnum');cd.disabled=true;num.textContent=n;var iv=setInterval(function(){n--;if(n<=0){clearInterval(iv);num.textContent='¡VAMOS!';window.open('https://www.linkedin.com/in/albertocll/','_blank')}else num.textContent=n},800)});
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
-<script defer src="main.js?v=20261222b"></script>
+<script defer src="main.js?v=20261222c"></script>
 </body>
 </html>
