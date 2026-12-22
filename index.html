@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Alberto Claros López · Desarrollador junior · Arcade</title>
 <meta name="description" content="Portfolio de Alberto Claros López, desarrollador junior en Sevilla. Java, Spring Boot, C# y .NET. Entra en la recreativa.">
-<meta property="og:title" content="Alberto Claros López · Insert coin">
+<meta property="og:title" content="Alberto Claros López · Portfolio">
 <meta property="og:description" content="Entra en la recreativa: tres proyectos, un stack y un desarrollador junior buscando equipo.">
 <meta property="og:image" content="profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 :root{--acid:#d4ff3a;--pink:#ff2d95;--ink:#f2f0ea;--muted:#a9a8b3}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:#05040a;color:var(--ink);font:15px/1.55 "Fira Code",ui-monospace,monospace}
-#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .fx{position:fixed;inset:0;pointer-events:none}
 .scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 .vig{background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
@@ -73,6 +73,19 @@ header a{margin-left:10px}
 #info:hover{color:var(--acid);border-color:var(--acid)}
 body.noinfo .card:not(#c0),body.noinfo #cap{display:none!important}
 @media(max-width:700px),(pointer:coarse){header a{display:none}#info{margin-right:8px;padding:3px 8px}}
+.card .x{position:absolute;top:10px;right:10px;width:38px;height:38px;background:var(--acid);border:2px solid var(--acid);color:#05040a;font:700 20px/1 "Fira Code",monospace;cursor:pointer;z-index:6}
+.card .x:hover{box-shadow:3px 3px 0 var(--ink)}
+.card.closed{display:none!important}
+.card{padding-right:58px}
+.projbtn{display:block;width:100%;text-align:left;background:none;border:1px solid #2c2a3a;color:var(--ink);font:600 15px "Fira Code",monospace;padding:12px 14px;margin-top:8px;cursor:pointer}
+.projbtn span{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+.projbtn:hover{border-color:var(--acid);color:var(--acid)}
+.logolink{display:inline-flex;align-items:center;gap:10px;background:#f2f0ea;padding:8px 12px;margin-top:8px;text-decoration:none;color:#05040a;cursor:pointer;border:2px solid transparent}
+.logolink:hover{border-color:var(--acid);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--acid)}
+.logolink img{display:block;height:30px;width:auto;max-width:210px;object-fit:contain}
+.logolink .tap{font-size:11px;letter-spacing:.08em;color:#55555e;white-space:nowrap}
+.logolink.dark{background:#0a0a23}
+.card .tech{color:var(--acid);font-size:13px;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -105,39 +118,68 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
 </section>
 
 <section class="card" id="c1">
- <small>NIVEL 1</small><h2 class="anton">Misiones</h2>
- <ul>
-  <li><b>NeonStrike2D</b><span>Shooter cooperativo cyberpunk con multijugador en tiempo real. Unity, ASP.NET Core 9, WebSocket. En prueba cerrada en Google Play.</span><br><a href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">web</a><a href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">código</a></li>
-  <li><b>LuzVerde</b><span>Pegas una oferta y un semáforo te dice si aplicar o pasar. Spring Boot, React Native, 94 % de cobertura de tests en el backend.</span><br><a href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">web</a><a href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">código</a></li>
-  <li><b>Vitalmas</b><span>Gestión médica full stack, Release v2.0.0 publicada en GitHub. Spring Boot, React, Docker.</span><br><a href="https://albertocll.github.io/Vitalmas/" target="_blank" rel="noopener">web</a><a href="https://albertocll.github.io/Vitalmas/demo/" target="_blank" rel="noopener">demo</a><a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">código</a></li>
- <li><b>Hot Guy Loading</b><span>App de calorías por foto: la IA reconoce cada alimento del plato. React Native, Expo, Gemini o Claude. Open source.</span><br><a href="https://albertocll.github.io/HotGuyLoading/" target="_blank" rel="noopener">web</a><a href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">código</a></li>
- </ul>
+ <small>LEVEL 1</small><h2 class="anton">¿Qué desarrollo?</h2>
+ <p>Toca una tarjeta flotante o elige proyecto:</p>
+ <button class="projbtn" data-proj="0">NeonStrike2D<span>Unity · ASP.NET Core 9 · WebSocket</span></button>
+ <button class="projbtn" data-proj="1">LuzVerde<span>Spring Boot · React Native</span></button>
+ <button class="projbtn" data-proj="2">Vitalmas<span>Spring Boot · React · Docker</span></button>
+ <button class="projbtn" data-proj="3">Hot Guy Loading<span>React Native · Expo · IA</span></button>
+</section>
+
+<section class="card proj" id="cp0">
+ <small>LEVEL 1 · PROYECTO</small><h2 class="anton">NeonStrike2D</h2>
+ <p>Shooter cooperativo cyberpunk con multijugador en tiempo real. En prueba cerrada en Google Play.</p>
+ <p class="tech">Unity · ASP.NET Core 9 · WebSocket</p>
+ <a class="btn" href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">web</a><a class="btn o" href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">código</a>
+</section>
+<section class="card proj" id="cp1">
+ <small>LEVEL 1 · PROYECTO</small><h2 class="anton">LuzVerde</h2>
+ <p>Pegas una oferta y un semáforo te dice si aplicar o pasar. 94 % de cobertura de tests en el backend.</p>
+ <p class="tech">Spring Boot · React Native</p>
+ <a class="btn" href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">web</a><a class="btn o" href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">código</a>
+</section>
+<section class="card proj" id="cp2">
+ <small>LEVEL 1 · PROYECTO</small><h2 class="anton">Vitalmas</h2>
+ <p>Gestión médica full stack, Release v2.0.0 publicada en GitHub.</p>
+ <p class="tech">Spring Boot · React · Docker</p>
+ <a class="btn" href="https://albertocll.github.io/Vitalmas/" target="_blank" rel="noopener">web</a><a class="btn o" href="https://albertocll.github.io/Vitalmas/demo/" target="_blank" rel="noopener">demo</a><a class="btn o" href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">código</a>
+</section>
+<section class="card proj" id="cp3">
+ <small>LEVEL 1 · PROYECTO</small><h2 class="anton">Hot Guy Loading</h2>
+ <p>App de calorías por foto: la IA reconoce cada alimento del plato. Open source.</p>
+ <p class="tech">React Native · Expo · Gemini o Claude</p>
+ <a class="btn" href="https://albertocll.github.io/HotGuyLoading/" target="_blank" rel="noopener">web</a><a class="btn o" href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">código</a>
 </section>
 
 <section class="card" id="c2">
- <small>NIVEL 2</small><h2 class="anton">Stack</h2>
- <p>Lleno es lo que defiendo en una entrevista.</p>
+ <small>NIVEL 2</small><h2 class="anton">¿Con qué construyo?</h2>
+ <p>Ranking de lo que manejo, de más a menos sólido:</p>
  <ul>
-  <li><b>Sólido</b><span>Java, Spring Boot, C#, .NET, ASP.NET Core, EF Core, SQL, PostgreSQL, Git, Unity</span></li>
-  <li><b>En uso</b><span>React, React Native, TypeScript, Docker, JUnit, Tailwind, WebSocket</span></li>
-  <li><b>De prácticas</b><span>Angular y Symfony en CodeArts Solutions</span></li>
+  <li><b>1 · Java y Spring Boot</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span>Backend, APIs REST, tests</span></li>
+  <li><b>2 · C# y .NET</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>ASP.NET Core, EF Core, Unity</span></li>
+  <li><b>3 · SQL y PostgreSQL</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>Modelado y consultas</span></li>
+  <li><b>4 · React y React Native</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span>TypeScript, Expo, Tailwind</span></li>
+  <li><b>5 · Git y Docker</b><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span>En uso diario</span></li>
+  <li><b>6 · Angular y Symfony</b><div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><span>De prácticas en CodeArts Solutions</span></li>
  </ul>
 </section>
 
 <section class="card" id="c3">
- <small>NIVEL 3</small><h2 class="anton">Hall de la fama</h2>
+ <small>NIVEL 3</small><h2 class="anton">¿Cuál es mi recorrido?</h2>
  <ul>
-  <li><b>2023 · freeCodeCamp</b><span>Algoritmos de JavaScript y Scientific Computing with Python. Así empecé.</span></li>
-  <li><b>2023 · Programación Full Web Stack</b><span>Adecco, Red.es y Core Networks.</span></li>
+  <li><b>2023 · freeCodeCamp</b><span>Algoritmos de JavaScript y Scientific Computing with Python. Así empecé.</span><br><a class="logolink dark" href="https://www.freecodecamp.org/" target="_blank" rel="noopener" aria-label="freeCodeCamp, pulsa aquí"><img src="logo-freecodecamp.svg" alt="freeCodeCamp"><span class="tap" style="color:#d0d0d5">pulsa aquí</span></a></li>
+  <li><b>2023 · Programación Full Web Stack</b><span>Adecco, Red.es y Core Networks.</span><br><a class="logolink" href="https://www.corenetworks.es/" target="_blank" rel="noopener" aria-label="Core Networks, pulsa aquí"><img src="logo-corenetworks.svg" alt="Core Networks"><span class="tap">pulsa aquí</span></a></li>
   <li><b>2024 – 2026 · DAM en Cesur Sevilla</b><span>Desarrollo de Aplicaciones Multiplataforma. TFG con un 10.</span></li>
-  <li><b>2025 – 2026 · Prácticas dual</b><span>CodeArts Solutions. Symfony y Angular.</span></li>
+  <li><b>2025 – 2026 · Prácticas dual</b><span>CodeArts Solutions. Symfony y Angular.</span><br><a class="logolink" href="https://www.codeartssolutions.com/" target="_blank" rel="noopener" aria-label="CodeArts Solutions, pulsa aquí"><img src="logo-codearts.svg" alt="CodeArts Solutions"><span class="tap">pulsa aquí</span></a></li>
   <li><b>Antes · Trabajo con personas</b><span>Ocio al aire libre, campamentos y cuidado directo.</span></li>
   <li><b>Hoy</b><span>Preparo el Cambridge B1, me formo en ingeniería de datos y busco mi primer equipo.</span></li>
  </ul>
 </section>
 
 <section class="card" id="c4">
- <small>NIVEL 4 · CONTINUE?</small><h2 class="anton">¿Hablamos de tu equipo?</h2>
+ <small>NIVEL 4</small><h2 class="anton">¿Cómo empecé?</h2>
+ <p>Empecé en 2023 con freeCodeCamp y no he parado: DAM, prácticas y proyectos propios. ¿Hablamos de tu equipo?</p>
+ <button class="btn" id="countdown">▶ ACTIVAR CUENTA ATRÁS</button><span id="cdnum" class="anton" style="font-size:34px;color:var(--acid);vertical-align:middle"></span>
  <p>Si buscas a alguien que termine lo que empieza, escríbeme.</p>
  <a class="btn" href="mailto:albertoclaroslaboral@gmail.com">▶ Correo</a>
  <a class="btn o" href="cv-alberto-claros.pdf" download>CV</a>
@@ -145,6 +187,27 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  <a class="btn o" href="https://github.com/albertocll" target="_blank" rel="noopener">GitHub</a>
 </section>
 
+<script>
+(function(){
+ document.querySelectorAll('.card').forEach(function(card){
+  var x=document.createElement('button');
+  x.className='x';x.type='button';x.textContent='\u00D7';x.setAttribute('aria-label','Cerrar panel');
+  x.addEventListener('click',function(e){e.stopPropagation();card.classList.add('closed');card.classList.remove('on')});
+  card.appendChild(x);
+  new MutationObserver(function(){if(!card.classList.contains('on'))card.classList.remove('closed')}).observe(card,{attributes:true,attributeFilter:['class']});
+ });
+ window.__openProject=function(i){
+  document.querySelectorAll('.card.proj').forEach(function(c){c.classList.remove('on','closed')});
+  var c=document.getElementById('cp'+i);
+  if(c){c.classList.remove('closed');c.classList.add('on')}
+ };
+ document.querySelectorAll('.projbtn').forEach(function(b){
+  b.addEventListener('click',function(){window.__openProject(+b.dataset.proj)});
+ });
+})();
+var cd=document.getElementById('countdown');
+ if(cd)cd.addEventListener('click',function(){var n=5,num=document.getElementById('cdnum');cd.disabled=true;num.textContent=n;var iv=setInterval(function(){n--;if(n<=0){clearInterval(iv);num.textContent='¡VAMOS!';window.open('https://www.linkedin.com/in/albertocll/','_blank')}else num.textContent=n},800)});
+</script>
 <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
 <script defer src="main.js"></script>
 </body>

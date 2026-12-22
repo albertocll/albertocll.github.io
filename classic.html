@@ -70,12 +70,17 @@ h2{font-size:44px;margin-bottom:6px}
 .btn.o{background:none;color:var(--ink);border:1px solid #55555b}
 .btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
 footer{padding:40px 0 48px;text-align:center;font:12.5px "Fira Code",monospace;color:#6f6f74}
+.logolink{display:inline-flex;align-items:center;gap:10px;background:#f2f0ea;padding:8px 12px;margin-top:10px;text-decoration:none;color:#0b0b0c;cursor:pointer;border:2px solid transparent}
+.logolink:hover{border-color:var(--acid);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--acid)}
+.logolink img{display:block;height:34px;width:auto;max-width:230px;object-fit:contain}
+.logolink .tap{font:11px "Fira Code",monospace;letter-spacing:.08em;color:#55555e;white-space:nowrap}
+.logolink.dark{background:#0a0a23}
 @media(max-width:860px){.hero,.two{grid-template-columns:1fr}.photo{max-width:260px}.hud{grid-template-columns:1fr 1fr}.hud div:nth-child(2){border-right:none}.hud div:nth-child(-n+2){border-bottom:1px solid var(--line)}.grid3,.next{grid-template-columns:1fr}nav div{display:none}.bar{grid-template-columns:120px 1fr 70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><span><b>&gt;</b> alberto.claros</span><div><a href="#misiones">misiones</a><a href="#stack">stack</a><a href="#log">trayectoria</a><a href="#contacto">contacto</a></div></div></nav>
+<nav><div class="wrap"><span><b>&gt;</b> alberto.claros</span><div><a href="#misiones">¿qué desarrollo?</a><a href="#stack">stack</a><a href="#log">trayectoria</a><a href="#contacto">contacto</a></div></div></nav>
 
 <div class="wrap">
  <header class="hero">
@@ -95,7 +100,7 @@ footer{padding:40px 0 48px;text-align:center;font:12.5px "Fira Code",monospace;c
  </div>
 
  <section id="misiones">
-  <span class="k">// misiones</span>
+  <span class="k">// ¿qué desarrollo?</span>
   <h2 class="anton">Lo que he construido</h2>
   <p class="sub">Cuatro proyectos reales, publicados y con código abierto. Lo que empiezo, lo termino.</p>
   <div class="grid3">
@@ -135,8 +140,10 @@ footer{padding:40px 0 48px;text-align:center;font:12.5px "Fira Code",monospace;c
    <h2 class="anton">Historial</h2>
    <p class="sub">Del trabajo con personas al código.</p>
    <ul class="log">
-    <li><small>FEB – JUN 2026</small><b>Prácticas full stack</b><span>CodeArts Solutions · Symfony y Angular</span></li>
+    <li><small>FEB – JUN 2026</small><b>Prácticas full stack</b><span>CodeArts Solutions · Symfony y Angular</span><br><a class="logolink" href="https://www.codeartssolutions.com/" target="_blank" rel="noopener" aria-label="CodeArts Solutions, pulsa aquí"><img src="logo-codearts.svg" alt="CodeArts Solutions"><span class="tap">pulsa aquí</span></a></li>
     <li><small>2024 – 2026</small><b>DAM · Cesur Sevilla</b><span>Desarrollo de Aplicaciones Multiplataforma</span></li>
+    <li><small>2023</small><b>Programación Full Web Stack</b><span>Adecco, Red.es y Core Networks</span><br><a class="logolink" href="https://www.corenetworks.es/" target="_blank" rel="noopener" aria-label="Core Networks, pulsa aquí"><img src="logo-corenetworks.svg" alt="Core Networks"><span class="tap">pulsa aquí</span></a></li>
+    <li><small>2023</small><b>freeCodeCamp</b><span>Algoritmos de JavaScript y Scientific Computing with Python. Así empecé.</span><br><a class="logolink dark" href="https://www.freecodecamp.org/" target="_blank" rel="noopener" aria-label="freeCodeCamp, pulsa aquí"><img src="logo-freecodecamp.svg" alt="freeCodeCamp"><span class="tap" style="color:#d0d0d5">pulsa aquí</span></a></li>
     <li><small>ANTES</small><b>Trabajo con personas</b><span>Ocio al aire libre, campamentos y cuidado directo de personas mayores, adolescentes y personas con discapacidad</span></li>
    </ul>
   </div>
