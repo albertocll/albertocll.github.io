@@ -277,7 +277,7 @@ body.konami #recruit{animation:rainbow 1s linear infinite}
   <a href="cv-alberto-claros.pdf" download>CV</a>
   <a class="hideM" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a>
   <a class="hideM" href="https://github.com/albertocll" target="_blank" rel="noopener">GitHub</a>
-  <a class="cta" href="https://wa.me/34675921440" target="_blank" rel="noopener">Contactar</a>
+  <a class="cta" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">Contactar</a>
  </nav>
 </div>
 <header>
@@ -311,6 +311,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
    <dt>Formación</dt><dd>FP Superior DAM · Cesur Sevilla (2024–2026)</dd>
    <dt>Prácticas</dt><dd>CodeArts Solutions · feb–jun 2026</dd>
    <dt>Inglés</dt><dd>B1, preparando el B2</dd>
+   <dt>Tempóreo</dt><dd>Trabajando con pymes para llevar la inteligencia artificial a los negocios locales</dd>
   </dl>
   <ul>
    <li>★ 4 proyectos propios publicados, con código abierto</li>
@@ -400,8 +401,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  <p>Si buscas a alguien que termine lo que empieza, escríbeme.</p>
  <a class="btn" href="mailto:albertoclaroslaboral@gmail.com">▶ Correo</a>
  <a class="btn o" href="cv-alberto-claros.pdf" download>CV</a>
- <a class="btn" href="https://wa.me/34675921440" target="_blank" rel="noopener">WhatsApp · 675 92 14 40</a>
- <a class="btn o" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn directo</a>
+ <a class="btn" href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn directo</a>
  <a class="btn o" href="https://github.com/albertocll" target="_blank" rel="noopener">GitHub</a>
 </section>
 
@@ -479,11 +479,11 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  if(gl)gl.addEventListener('webglcontextlost',function(e){e.preventDefault();window.__bootFail('Se ha perdido el contexto gráfico (WebGL).')});
  // Cuenta atrás final: la activa la trampa del suelo (evento final-trap) o el botón
  var cd=document.getElementById('countdown'),num=document.getElementById('cdnum'),iv=null;
- function cdReset(label){if(iv)clearInterval(iv);iv=null;cd.textContent=label||'\u25B6 CUENTA ATR\u00C1S A WHATSAPP Y LINKEDIN'}
+ function cdReset(label){if(iv)clearInterval(iv);iv=null;cd.textContent=label||'\u25B6 CUENTA ATR\u00C1S A LINKEDIN'}
  function cdStart(){
   if(iv)return;
   var n=5;num.textContent=n;cd.textContent='\u2715 CANCELAR CUENTA ATR\u00C1S';
-  iv=setInterval(function(){n--;if(n<=0){cdReset();num.textContent='\u00A1VAMOS!';window.open('https://www.linkedin.com/in/albertocll/','_blank');location.href='https://wa.me/34675921440'}else num.textContent=n},1000);
+  iv=setInterval(function(){n--;if(n<=0){cdReset();num.textContent='\u00A1VAMOS!';location.href='https://www.linkedin.com/in/albertocll/'}else num.textContent=n},1000);
  }
  if(cd)cd.addEventListener('click',function(){if(iv){cdReset();num.textContent='';window.__finalCancel=true;return}window.__finalCancel=false;cdStart()});
  addEventListener('final-trap',function(){window.__finalCancel=false;cdStart()});
@@ -654,7 +654,7 @@ function collect(i){
  renderChips();
  if(got.length===4){
   confetti(160);jingle();
-  toast('★ <b>4/4 fichas.</b> Has visto los cuatro proyectos. ¿Hablamos? <a href="https://wa.me/34675921440" target="_blank" rel="noopener">WhatsApp 675 92 14 40</a> · <a href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a>',10000);
+  toast('★ <b>4/4 fichas.</b> Has visto los cuatro proyectos. ¿Hablamos? <a href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a>',10000);
  }else{
   blip(880);setTimeout(function(){blip(1318.5)},90);
   toast('◆ <b>+1 ficha: '+PROJECTS[i]+'</b> ('+got.length+'/4). El CV y el contacto siguen arriba, sin desbloquear nada.');
@@ -696,7 +696,7 @@ var FAQ=[
  ['A3','¿Experiencia?','Prácticas en <b>CodeArts Solutions</b> (feb–jun 2026, Symfony y Angular) y <b>4 proyectos propios publicados</b> con código abierto.'],
  ['A4','¿Formación?','<b>FP Superior DAM</b> en Cesur Sevilla (2024–2026). Empecé en 2023 con freeCodeCamp y no he parado.'],
  ['A5','¿Inglés?','<b>B1</b>, preparando el B2.'],
- ['B1','¿Cómo contacto?','<a href="https://wa.me/34675921440" target="_blank" rel="noopener">WhatsApp 675 92 14 40</a> · <a href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">linkedin.com/in/albertocll</a> · <a href="mailto:albertoclaroslaboral@gmail.com">albertoclaroslaboral@gmail.com</a>. El CV está en la barra de arriba: sin jugar a nada.']
+ ['B1','¿Cómo contacto?','<a href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">linkedin.com/in/albertocll</a> · <a href="mailto:albertoclaroslaboral@gmail.com">albertoclaroslaboral@gmail.com</a>. El CV está en la barra de arriba: sin jugar a nada.']
 ];
 var faqSlots=$('#faqSlots'),faqTray=$('#faqTray');
 FAQ.forEach(function(item){
@@ -849,12 +849,12 @@ document.addEventListener('keydown',function(e){
   document.body.classList.add('konami');
   setTimeout(function(){document.body.classList.remove('konami')},7000);
   confetti(220);jingle();
-  toast('★ <b>¡Código Konami!</b> 30 vidas extra… gastadas en tests: LuzVerde lleva 169. La vida que importa es la de tu equipo: <a href="https://wa.me/34675921440" target="_blank" rel="noopener">WhatsApp 675 92 14 40</a>',11000);
+  toast('★ <b>¡Código Konami!</b> 30 vidas extra… gastadas en tests: LuzVerde lleva 169. La vida que importa es la de tu equipo: <a href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a>',11000);
  }
 });
 })();
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
-<script defer src="main.js?v=20261223e" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
+<script defer src="main.js?v=20261223f" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
 </body>
 </html>
