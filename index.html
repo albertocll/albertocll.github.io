@@ -186,6 +186,84 @@ details.stack a{color:var(--acid)}
  #reopen{bottom:126px;right:12px}
  #hint{display:none}
 }
+
+/* --- arreglo solapes 23/12 (local, sin publicar): MAPA/tarjeta, scroll visible, SIGUIENTE --- */
+/* Scroll interno claro en la tarjeta: barra ácida visible + resplandor inferior */
+.card{scrollbar-width:auto;scrollbar-color:var(--acid) rgba(10,8,24,.92);box-shadow:6px 6px 0 rgba(212,255,58,.25),inset 0 -24px 20px -20px rgba(212,255,58,.5)}
+.card.proj{box-shadow:6px 6px 0 rgba(255,45,149,.25),inset 0 -24px 20px -20px rgba(255,45,149,.5);bottom:96px;max-height:calc(100dvh - 214px)}
+.card::-webkit-scrollbar{width:10px}
+.card::-webkit-scrollbar-track{background:rgba(10,8,24,.92);border-left:1px solid #3a3850}
+.card::-webkit-scrollbar-thumb{background:var(--acid);border:2px solid rgba(10,8,24,.92)}
+@media(max-width:700px),(pointer:coarse){
+ /* MAPA en una fila compacta bajo la cabecera, sin pisar la tarjeta */
+ #dots{top:104px;max-width:calc(100vw - 24px)}
+ #mapprog{flex-basis:auto;align-self:center;text-align:left;padding:0 6px 0 4px}
+ /* La tarjeta empieza bajo el MAPA y termina sobre SIGUIENTE/«Ver sin recorrer» */
+ .card,.card.proj{bottom:100px;max-height:calc(100dvh - 266px);box-shadow:4px 4px 0 rgba(212,255,58,.25),inset 0 -24px 20px -20px rgba(212,255,58,.5)}
+ .card.proj{box-shadow:4px 4px 0 rgba(255,45,149,.25),inset 0 -24px 20px -20px rgba(255,45,149,.5)}
+ /* El rótulo de la sala (AVANZA…) no se dibuja sobre la tarjeta abierta */
+ body:has(.card.on:not(.closed)) #cap{visibility:hidden}
+}
+
+/* --- fichas, FAQ expendedora, microdemos, chiptune, Konami --- */
+.hudbtn{font:inherit;letter-spacing:.04em;background:rgba(10,8,24,.85);border:1px solid #55555e;color:var(--muted);padding:3px 9px;margin-right:8px;cursor:pointer;min-height:28px}
+.hudbtn:hover{color:var(--acid);border-color:var(--acid)}
+#chipBtn{color:var(--acid);border-color:var(--acid);font-weight:700}
+#chipBtn.full{background:var(--acid);color:#05040a}
+#toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,16px);z-index:12;max-width:min(560px,92vw);background:rgba(10,8,24,.96);border:2px solid var(--acid);color:var(--ink);padding:12px 18px;font-size:13.5px;text-align:center;opacity:0;pointer-events:none;transition:.35s;box-shadow:5px 5px 0 rgba(212,255,58,.25)}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast a{color:var(--acid);font-weight:700}
+#confetti{position:fixed;inset:0;z-index:11;pointer-events:none}
+.pop{position:fixed;top:96px;right:16px;z-index:12;width:min(340px,92vw);background:rgba(16,12,34,.97);border:2px solid var(--acid);padding:16px 18px;box-shadow:6px 6px 0 rgba(212,255,58,.25)}
+.pop[hidden]{display:none}
+.pop h3{color:var(--acid);font-size:13px;letter-spacing:.14em;margin-bottom:6px}
+.pop p{font-size:12.5px;color:#d4d2cb;margin-bottom:10px}
+.pop button.ficha{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:1px solid #2c2a3a;color:var(--ink);font:600 13.5px "Fira Code",monospace;padding:10px 12px;margin-top:6px;cursor:pointer;min-height:44px;align-items:center}
+.pop button.ficha:hover{border-color:var(--acid)}
+.pop button.ficha .st{color:var(--muted);font-weight:400;font-size:12px}
+.pop button.ficha.got .st{color:var(--acid)}
+.modalWrap{position:fixed;inset:0;z-index:13;display:flex;align-items:center;justify-content:center;background:rgba(5,4,10,.72);padding:14px}
+.modalWrap[hidden]{display:none}
+.vend{width:min(520px,94vw);max-height:calc(100dvh - 28px);overflow-y:auto;background:linear-gradient(180deg,#2a0f2e,#160a24);border:3px solid var(--pink);box-shadow:8px 8px 0 rgba(255,45,149,.3);padding:18px}
+.vend .vhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vend h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:24px;line-height:1}
+.vend h3 em{font-style:normal;color:var(--pink)}
+.vend .sub{color:var(--muted);font-size:12px;margin:6px 0 12px}
+.vclose{background:none;border:2px solid var(--pink);color:var(--pink);width:44px;height:44px;font:700 24px/1 "Fira Code",monospace;cursor:pointer;flex:none}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(5,4,10,.55);border:1px solid #3a3850;padding:10px}
+.slot{text-align:left;background:#1d1b2b;border:1px solid #3a3850;color:var(--ink);font:600 13px "Fira Code",monospace;padding:11px 12px;cursor:pointer;min-height:52px}
+.slot b{color:var(--pink);display:block;font-size:11px;letter-spacing:.12em}
+.slot:hover,.slot.sel{border-color:var(--acid)}
+.slot.sel{background:#262040}
+.tray{margin-top:12px;border:2px dashed #55555e;background:rgba(5,4,10,.7);padding:14px 16px;min-height:86px;font-size:13.5px;color:#e8e6df}
+.tray small{display:block;color:var(--acid);letter-spacing:.12em;font-size:11px;margin-bottom:5px}
+.tray.drop{animation:drop .45s ease-out}
+@keyframes drop{0%{transform:translateY(-14px);opacity:0}60%{transform:translateY(3px);opacity:1}100%{transform:none}}
+.tray a{color:var(--acid);font-weight:700}
+.demoBox{width:min(680px,94vw);max-height:calc(100dvh - 28px);overflow-y:auto;background:rgba(10,8,24,.97);border:3px solid var(--acid);box-shadow:8px 8px 0 rgba(212,255,58,.25);padding:16px 18px}
+.demoBox .vhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.demoBox h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:24px;line-height:1}
+.demoBox h3 em{font-style:normal;color:var(--acid)}
+.demoBox .sub{color:var(--muted);font-size:12px;margin:6px 0 10px}
+#demoCanvas{display:block;width:100%;aspect-ratio:16/9;background:#05040a;border:1px solid #3a3850}
+#demoBar{height:8px;background:#1d1b2b;margin-top:10px}
+#demoBar i{display:block;height:100%;width:0;background:var(--acid)}
+#demoCap{min-height:44px;font-size:13.5px;color:#e8e6df;margin-top:10px}
+#demoCap b{color:var(--acid)}
+body.konami #recruit{animation:rainbow 1s linear infinite}
+@keyframes rainbow{0%{border-bottom-color:var(--acid)}33%{border-bottom-color:var(--pink)}66%{border-bottom-color:#3ad4ff}100%{border-bottom-color:var(--acid)}}
+@media(max-width:700px),(pointer:coarse){
+ header{justify-content:flex-end}
+ header>div:first-child{display:none}
+ header>div:last-child{display:flex;align-items:center;flex-wrap:nowrap}
+ .hudbtn{padding:3px 7px;margin-right:5px;font-size:11.5px;white-space:nowrap}
+ #toast{bottom:118px;font-size:12.5px}
+ .pop{top:150px;right:10px}
+ .slots{grid-template-columns:1fr}
+ .slot{min-height:48px}
+}
+@media(max-width:560px){#lvl{display:none}}
+@media(prefers-reduced-motion:reduce){.tray.drop{animation:none}body.konami #recruit{animation:none}}
 </style>
 </head>
 <body>
@@ -204,7 +282,7 @@ details.stack a{color:var(--acid)}
 </div>
 <header>
  <div><b>&gt;</b> ALBERTO.EXE</div>
- <div><button id="info" type="button" aria-pressed="true">INFO: SÍ</button><span id="lvl">SALA</span><a href="classic.html">versión normal</a></div>
+ <div><button class="hudbtn" id="chipBtn" type="button" aria-haspopup="true" aria-expanded="false" title="Fichas coleccionables de proyecto">◆ FICHAS 0/4</button><button class="hudbtn" id="faqBtn" type="button" aria-haspopup="dialog" title="Preguntas frecuentes para reclutadores">FAQ</button><button class="hudbtn" id="sndBtn" type="button" aria-pressed="false" title="Sonido chiptune opcional, apagado por defecto">♪ OFF</button><button id="info" type="button" aria-pressed="true">INFO: SÍ</button><span id="lvl">SALA</span><a href="classic.html">versión normal</a></div>
 </header>
 <script>
 (function(){var b=document.getElementById('info');function set(on){document.body.classList.toggle('noinfo',!on);b.textContent=on?'INFO: SÍ':'INFO: NO';b.setAttribute('aria-pressed',on?'true':'false')}
@@ -236,7 +314,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
   </dl>
   <ul>
    <li>★ 4 proyectos propios publicados, con código abierto</li>
-   <li>★ LuzVerde: 147 tests y 90 % de cobertura en el backend</li>
+   <li>★ LuzVerde: 169 tests en el backend</li>
    <li>★ NeonStrike2D: cuando SignalR falló en Android, cambié a WebSocket y entregué</li>
   </ul>
  </div>
@@ -259,17 +337,17 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
   <dt>QUÉ DEMUESTRA</dt><dd>Multijugador en tiempo real y servidor propio. Cuando SignalR falló en Android, cambié a WebSocket.</dd>
   <dt>PRUÉBALO</dt><dd>Estado: prueba cerrada en Google Play, aún no abierto a todo el público. Web y código aquí:</dd>
  </dl>
- <a class="btn" href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">Web</a><a class="btn o" href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">Código</a>
+ <a class="btn" href="https://neonstrike-game.netlify.app" target="_blank" rel="noopener">Web</a><a class="btn o" href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">Código</a><button class="btn o microdemo" type="button" data-demo="neon">▶ MICRODEMO 15s</button>
 </section>
 <section class="card proj" id="cp1">
  <small>NIVEL 1 · PROYECTO</small><h2 class="anton">LuzVerde</h2>
  <dl class="tpl">
   <dt>QUÉ ES</dt><dd>Pegas una oferta de empleo y un semáforo te dice si aplicar o pasar.</dd>
   <dt>STACK</dt><dd>Spring Boot · React Native</dd>
-  <dt>QUÉ DEMUESTRA</dt><dd>Backend con 147 tests y 90 % de cobertura.</dd>
+  <dt>QUÉ DEMUESTRA</dt><dd>Backend con 169 tests.</dd>
   <dt>PRUÉBALO</dt><dd>Web publicada y código abierto:</dd>
  </dl>
- <a class="btn" href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">Web</a><a class="btn o" href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">Código</a>
+ <a class="btn" href="https://luzverde-empleo.netlify.app" target="_blank" rel="noopener">Web</a><a class="btn o" href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">Código</a><button class="btn o microdemo" type="button" data-demo="luz">▶ MICRODEMO 15s</button>
 </section>
 <section class="card proj" id="cp2">
  <small>NIVEL 1 · PROYECTO</small><h2 class="anton">Vitalmas</h2>
@@ -295,7 +373,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
 <section class="card" id="c2">
  <small>NIVEL 2 · HIGH SCORES</small><h2 class="anton">¿Con qué construyo?</h2>
  <p>Toca cada tecnología y mira qué construí con ella:</p>
- <details class="stack"><summary>1 · Java y Spring Boot</summary><p>Backend, APIs REST y tests. En <a href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">LuzVerde</a> (147 tests, 90 % de cobertura) y <a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Vitalmas</a>.</p></details>
+ <details class="stack"><summary>1 · Java y Spring Boot</summary><p>Backend, APIs REST y tests. En <a href="https://github.com/albertocll/LuzVerde" target="_blank" rel="noopener">LuzVerde</a> (169 tests) y <a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Vitalmas</a>.</p></details>
  <details class="stack"><summary>2 · C# y .NET</summary><p>ASP.NET Core, EF Core y Unity. El servidor multijugador de <a href="https://github.com/albertocll/NeonStrike2D" target="_blank" rel="noopener">NeonStrike2D</a> va en ASP.NET Core 9 con WebSocket.</p></details>
  <details class="stack"><summary>3 · SQL y PostgreSQL</summary><p>Modelado y consultas en el backend de mis proyectos, como <a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Vitalmas</a>.</p></details>
  <details class="stack"><summary>4 · React y React Native</summary><p>TypeScript, Expo y Tailwind. Web de <a href="https://github.com/albertocll/Vitalmas" target="_blank" rel="noopener">Vitalmas</a> y apps móviles de <a href="https://github.com/albertocll/HotGuyLoading" target="_blank" rel="noopener">Hot Guy Loading</a> y LuzVerde.</p></details>
@@ -449,7 +527,334 @@ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.cla
  });
 })();
 </script>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="pop" id="chipPop" hidden role="dialog" aria-label="Fichas coleccionables">
+ <h3>◆ FICHAS DE PROYECTO · <span id="chipCount">0/4</span></h3>
+ <p>Abre el panel de cada proyecto y colecciona su ficha. Es solo un juego: el CV y el contacto están siempre en la barra de arriba, sin desbloquear nada. Pista: los clásicos conocen un código de 10 teclas.</p>
+ <div id="chipList"></div>
+</div>
+
+<div class="modalWrap" id="faqWrap" hidden>
+ <div class="vend" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
+  <div class="vhead"><h3 id="faqTitle">FAQ <em>expendedora</em></h3><button class="vclose" type="button" data-close aria-label="Cerrar FAQ">×</button></div>
+  <p class="sub">Para reclutadores con prisa: elige casilla y te dispenso la respuesta.</p>
+  <div class="slots" id="faqSlots"></div>
+  <div class="tray" id="faqTray" aria-live="polite"><small>BANDEJA</small>Elige una casilla. Y si no quieres jugar: CV y contacto están siempre en la barra de arriba.</div>
+ </div>
+</div>
+
+<div class="modalWrap" id="demoWrap" hidden>
+ <div class="demoBox" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+  <div class="vhead"><h3 id="demoTitle">Microdemo <em>15s</em></h3><button class="vclose" type="button" data-close aria-label="Cerrar microdemo">×</button></div>
+  <p class="sub">Sin sonido. Recreación ilustrativa de 15 segundos, no es la app real: la de verdad está en los enlaces de abajo.</p>
+  <canvas id="demoCanvas" width="960" height="540" aria-label="Animación ilustrativa del proyecto"></canvas>
+  <div id="demoBar"><i></i></div>
+  <p id="demoCap" aria-live="polite"></p>
+  <button class="btn" id="demoReplay" type="button">↻ OTRA VEZ</button>
+  <a class="btn o" id="demoWeb" href="#" target="_blank" rel="noopener">Web real</a>
+  <a class="btn o" id="demoCode" href="#" target="_blank" rel="noopener">Código</a>
+ </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var PROJECTS=['NeonStrike2D','LuzVerde','Vitalmas','Hot Guy Loading'];
+var toastEl=$('#toast'),toastTimer=null;
+function toast(html,ms){
+ toastEl.innerHTML=html;toastEl.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){toastEl.classList.remove('show')},ms||5200);
+}
+toastEl.addEventListener('click',function(e){e.stopPropagation()});
+
+/* ---------- confeti de píxeles ---------- */
+var cvs=$('#confetti'),cctx=cvs.getContext('2d'),parts=[],confRaf=null;
+function confetti(n){
+ if(reduced)return;
+ cvs.width=innerWidth;cvs.height=innerHeight;
+ var cols=['#d4ff3a','#ff2d95','#3ad4ff','#f2f0ea'];
+ for(var i=0;i<n;i++)parts.push({x:Math.random()*cvs.width,y:-20-Math.random()*cvs.height*.35,vx:(Math.random()-.5)*2.4,vy:2+Math.random()*3.4,s:5+Math.random()*7,c:cols[i%4],r:Math.random()*Math.PI,vr:(Math.random()-.5)*.25});
+ if(confRaf)return;
+ (function tick(){
+  cctx.clearRect(0,0,cvs.width,cvs.height);
+  parts=parts.filter(function(p){return p.y<cvs.height+30});
+  parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cctx.save();cctx.translate(p.x,p.y);cctx.rotate(p.r);cctx.fillStyle=p.c;cctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);cctx.restore()});
+  confRaf=parts.length?requestAnimationFrame(tick):(cctx.clearRect(0,0,cvs.width,cvs.height),null);
+ })();
+}
+
+/* ---------- chiptune opcional, OFF por defecto ---------- */
+var AC=null,master=null,sndOn=false,stepTimer=null,step=0;
+var ROOTS=[110,87.31,130.81,98]; /* La menor · Fa · Do · Sol, bucle original */
+function note(freq,type,vol,dur,when){
+ if(!AC)return;
+ var t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+ o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02);
+}
+function blip(f){if(sndOn)note(f||880,'square',.07,.14)}
+function jingle(){if(!sndOn)return;[523.25,659.25,783.99,1046.5,783.99,1046.5].forEach(function(f,i){note(f,'square',.08,.22,i*.11)})}
+var sndBtn=$('#sndBtn');
+sndBtn.addEventListener('click',function(e){
+ e.stopPropagation();
+ sndOn=!sndOn;
+ sndBtn.textContent=sndOn?'♪ ON':'♪ OFF';
+ sndBtn.setAttribute('aria-pressed',sndOn?'true':'false');
+ if(sndOn){
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.55;master.connect(AC.destination)}
+  AC.resume();
+  stepTimer=setInterval(function(){
+   var root=ROOTS[Math.floor(step/8)%4],arp=[4,6,8,6][step%4];
+   if(step%8===0)note(root,'triangle',.11,.5);
+   note(root*arp,'square',.035,.13);
+   step++;
+  },150);
+  toast('♪ Chiptune <b>ON</b>. Solo suena porque tú lo has encendido.',3600);
+ }else{
+  clearInterval(stepTimer);stepTimer=null;
+  toast('♪ Chiptune OFF. Silencio, como al entrar.',3000);
+ }
+});
+
+/* ---------- fichas coleccionables 0/4 (sin bloquear CV ni contacto) ---------- */
+var got=[];
+try{got=JSON.parse(localStorage.getItem('fichas-proyecto-v1')||'[]').filter(function(i){return i>=0&&i<4})}catch(e){got=[]}
+var chipBtn=$('#chipBtn'),chipPop=$('#chipPop'),chipList=$('#chipList');
+function renderChips(){
+ chipBtn.textContent='◆ FICHAS '+got.length+'/4';
+ chipBtn.classList.toggle('full',got.length===4);
+ $('#chipCount').textContent=got.length+'/4';
+ chipList.innerHTML='';
+ PROJECTS.forEach(function(name,i){
+  var b=document.createElement('button');
+  b.type='button';b.className='ficha'+(got.indexOf(i)>-1?' got':'');
+  b.innerHTML='<span>'+(got.indexOf(i)>-1?'◆':'◇')+' '+name+'</span><span class="st">'+(got.indexOf(i)>-1?'coleccionada':'abrir panel ▸')+'</span>';
+  b.addEventListener('click',function(ev){
+   ev.stopPropagation();togglePop(false);
+   var lvl=($('#lvl')||{}).textContent||'';
+   if(window.__tp&&lvl.indexOf('NIVEL 1')!==0){
+    window.__tp(true,0,-27.7,0);
+    toast('Viajando al <b>Nivel 1</b> a por la ficha de '+name+'…',2600);
+    setTimeout(function(){if(window.__openProject)window.__openProject(i)},1500);
+   }else if(window.__openProject)window.__openProject(i);
+  });
+  chipList.appendChild(b);
+ });
+}
+function collect(i){
+ if(got.indexOf(i)>-1)return;
+ got.push(i);
+ try{localStorage.setItem('fichas-proyecto-v1',JSON.stringify(got))}catch(e){}
+ renderChips();
+ if(got.length===4){
+  confetti(160);jingle();
+  toast('★ <b>4/4 fichas.</b> Has visto los cuatro proyectos. ¿Hablamos? <a href="https://wa.me/34675921440" target="_blank" rel="noopener">WhatsApp 675 92 14 40</a> · <a href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a>',10000);
+ }else{
+  blip(880);setTimeout(function(){blip(1318.5)},90);
+  toast('◆ <b>+1 ficha: '+PROJECTS[i]+'</b> ('+got.length+'/4). El CV y el contacto siguen arriba, sin desbloquear nada.');
+ }
+}
+PROJECTS.forEach(function(_,i){
+ var card=document.getElementById('cp'+i);
+ if(card)new MutationObserver(function(){if(card.classList.contains('on'))collect(i)}).observe(card,{attributes:true,attributeFilter:['class']});
+});
+function togglePop(force){
+ var open=typeof force==='boolean'?force:chipPop.hidden;
+ chipPop.hidden=!open;
+ chipBtn.setAttribute('aria-expanded',open?'true':'false');
+}
+chipBtn.addEventListener('click',function(e){e.stopPropagation();togglePop()});
+chipPop.addEventListener('click',function(e){e.stopPropagation()});
+document.addEventListener('click',function(){if(!chipPop.hidden)togglePop(false)});
+renderChips();
+
+/* ---------- modales (FAQ y microdemo) ---------- */
+var lastFocus=null;
+function openWrap(wrap){lastFocus=document.activeElement;wrap.hidden=false;var c=wrap.querySelector('[data-close]');if(c)c.focus()}
+function closeWrap(wrap){wrap.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+document.querySelectorAll('.modalWrap').forEach(function(wrap){
+ wrap.addEventListener('click',function(e){e.stopPropagation();if(e.target===wrap){closeWrap(wrap);if(wrap.id==='demoWrap')stopDemo()}});
+ wrap.querySelector('[data-close]').addEventListener('click',function(e){e.stopPropagation();closeWrap(wrap);if(wrap.id==='demoWrap')stopDemo()});
+});
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ var open=document.querySelector('.modalWrap:not([hidden])');
+ if(open){e.stopPropagation();e.preventDefault();closeWrap(open);if(open.id==='demoWrap')stopDemo()}
+ else if(!chipPop.hidden){e.stopPropagation();togglePop(false)}
+},true);
+
+/* ---------- FAQ máquina expendedora ---------- */
+var FAQ=[
+ ['A1','¿Qué buscas?','Mi primer equipo como <b>desarrollador junior backend y full stack</b>. Disponible en Sevilla, Málaga, Madrid y remoto.'],
+ ['A2','¿Stack principal?','<b>Java y Spring Boot</b>, <b>C# y .NET</b>. También SQL y PostgreSQL, React y React Native, Git y Docker.'],
+ ['A3','¿Experiencia?','Prácticas en <b>CodeArts Solutions</b> (feb–jun 2026, Symfony y Angular) y <b>4 proyectos propios publicados</b> con código abierto.'],
+ ['A4','¿Formación?','<b>FP Superior DAM</b> en Cesur Sevilla (2024–2026). Empecé en 2023 con freeCodeCamp y no he parado.'],
+ ['A5','¿Inglés?','<b>B1</b>, preparando el B2.'],
+ ['B1','¿Cómo contacto?','<a href="https://wa.me/34675921440" target="_blank" rel="noopener">WhatsApp 675 92 14 40</a> · <a href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">linkedin.com/in/albertocll</a> · <a href="mailto:albertoclaroslaboral@gmail.com">albertoclaroslaboral@gmail.com</a>. El CV está en la barra de arriba: sin jugar a nada.']
+];
+var faqSlots=$('#faqSlots'),faqTray=$('#faqTray');
+FAQ.forEach(function(item){
+ var b=document.createElement('button');
+ b.type='button';b.className='slot';
+ b.innerHTML='<b>'+item[0]+'</b>'+item[1];
+ b.addEventListener('click',function(e){
+  e.stopPropagation();
+  faqSlots.querySelectorAll('.slot').forEach(function(s){s.classList.remove('sel')});
+  b.classList.add('sel');
+  faqTray.classList.remove('drop');void faqTray.offsetWidth;faqTray.classList.add('drop');
+  faqTray.innerHTML='<small>'+item[0]+' · '+item[1].toUpperCase()+'</small>'+item[2];
+  blip(660);
+ });
+ faqSlots.appendChild(b);
+});
+$('#faqBtn').addEventListener('click',function(e){e.stopPropagation();togglePop(false);openWrap($('#faqWrap'))});
+
+/* ---------- microdemos de 15 s, sin sonido ---------- */
+var demoWrap=$('#demoWrap'),dc=$('#demoCanvas'),dctx=dc.getContext('2d');
+var demoKind=null,demoRaf=null,demoT0=0,demoPhase=-1;
+var DEMOS={
+ neon:{title:'NeonStrike2D <em>· 15s</em>',web:'https://neonstrike-game.netlify.app',code:'https://github.com/albertocll/NeonStrike2D',
+  caps:['<b>NeonStrike2D</b> · shooter cooperativo cyberpunk con multijugador en tiempo real.',
+        'Unity en el cliente y <b>ASP.NET Core 9</b> en mi servidor propio.',
+        'SignalR falló en Android: cambié a <b>WebSocket</b> y seguí.',
+        'Y entregué. Hoy está en <b>prueba cerrada en Google Play</b>, aún no abierto a todo el público.']},
+ luz:{title:'LuzVerde <em>· 15s</em>',web:'https://luzverde-empleo.netlify.app',code:'https://github.com/albertocll/LuzVerde',
+  caps:['<b>LuzVerde</b> · pegas una oferta de empleo…',
+        '…y analiza si encaja con tu perfil.',
+        'Un semáforo te dice <b>aplicar o pasar</b>, sin perder la tarde leyendo ofertas.',
+        'Backend en <b>Spring Boot</b> con <b>169 tests</b>; app en React Native.']}
+};
+function rnd(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function drawNeon(t){
+ var W=dc.width,H=dc.height,i,x,y;
+ var g=dctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#12082b');g.addColorStop(1,'#05040a');
+ dctx.fillStyle=g;dctx.fillRect(0,0,W,H);
+ dctx.fillStyle='#f2f0ea';
+ for(i=0;i<70;i++){x=rnd(i)*W;y=(rnd(i+99)*H+t*(30+rnd(i+7)*70))%H;dctx.globalAlpha=.25+rnd(i+3)*.7;dctx.fillRect(x,y,3,3)}
+ dctx.globalAlpha=1;
+ dctx.strokeStyle='rgba(255,45,149,.35)';dctx.lineWidth=2;
+ for(i=0;i<9;i++){y=H*.82+i*i*2.4;dctx.beginPath();dctx.moveTo(0,y);dctx.lineTo(W,y);dctx.stroke()}
+ var shipX=W/2+Math.sin(t*1.35)*W*.3,shipY=H*.76;
+ for(i=0;i<26;i++){
+  var age=t-i*.52;if(age<0||age>6.4)continue;
+  x=(.1+rnd(i+40)*.8)*W+Math.sin(age*2.1+i)*26;y=-36+age/6.4*H*.66;
+  var hit=(age>2.6&&Math.abs(x-shipX)<70);
+  dctx.fillStyle=hit?'#d4ff3a':(i%2?'#ff2d95':'#3ad4ff');
+  var s=hit?10:15;
+  dctx.fillRect(x-s,y-s*.6,s*2,s*1.2);dctx.fillRect(x-s*1.5,y+s*.4,s*.7,s*.7);dctx.fillRect(x+s*.8,y+s*.4,s*.7,s*.7);
+  dctx.fillStyle='#05040a';dctx.fillRect(x-s*.55,y-s*.25,s*.35,s*.35);dctx.fillRect(x+s*.2,y-s*.25,s*.35,s*.35);
+ }
+ dctx.fillStyle='#d4ff3a';
+ for(i=0;i<14;i++){var ba=(t*2.6+i/14)%1,bx=W/2+Math.sin((t-ba*.55)*1.35)*W*.3;dctx.fillRect(bx-3,shipY-30-ba*H*.58,6,20)}
+ dctx.beginPath();dctx.moveTo(shipX,shipY-42);dctx.lineTo(shipX-38,shipY+30);dctx.lineTo(shipX-12,shipY+16);dctx.lineTo(shipX+12,shipY+16);dctx.lineTo(shipX+38,shipY+30);dctx.closePath();
+ dctx.fillStyle='#d4ff3a';dctx.fill();
+ dctx.fillStyle='#ff2d95';dctx.beginPath();dctx.arc(shipX,shipY-6,11,0,7);dctx.fill();
+ dctx.fillStyle=Math.floor(t*14)%2?'#ff2d95':'#ffb03a';
+ dctx.beginPath();dctx.moveTo(shipX-10,shipY+20);dctx.lineTo(shipX,shipY+52+Math.random()*16);dctx.lineTo(shipX+10,shipY+20);dctx.closePath();dctx.fill();
+ dctx.font='700 26px "Fira Code",monospace';dctx.fillStyle='#d4ff3a';
+ dctx.fillText('SCORE '+String(Math.floor(t*1370)).padStart(6,'0'),28,44);
+ dctx.fillStyle='#ff2d95';dctx.fillText('♥♥♥',W-118,44);
+}
+function drawLuz(t){
+ var W=dc.width,H=dc.height,i;
+ dctx.fillStyle='#0d1a12';dctx.fillRect(0,0,W,H);
+ dctx.strokeStyle='rgba(212,255,58,.16)';dctx.lineWidth=1;
+ for(i=0;i<W;i+=48){dctx.beginPath();dctx.moveTo(i,0);dctx.lineTo(i,H);dctx.stroke()}
+ for(i=0;i<H;i+=48){dctx.beginPath();dctx.moveTo(0,i);dctx.lineTo(W,i);dctx.stroke()}
+ var px=W*.16,py=H*.12,pw=W*.4,ph=H*.76;
+ dctx.fillStyle='#f2f0ea';dctx.fillRect(px,py,pw,ph);
+ dctx.fillStyle='#05040a';dctx.fillRect(px+pw*.38,py+12,pw*.24,8);
+ dctx.font='700 30px "Fira Code",monospace';dctx.fillStyle='#14240f';
+ dctx.fillText('Oferta de empleo',px+30,py+72);
+ var rows=['Java · Spring Boot','APIs REST','Tests y cobertura','Inglés B1'];
+ rows.forEach(function(r,j){
+  var appear=Math.min(1,Math.max(0,(t-.7-j*.8)/.5));
+  var ry=py+122+j*72;
+  dctx.globalAlpha=appear;
+  dctx.fillStyle='#dfe8d2';dctx.fillRect(px+28,ry-34,pw-56,52);
+  dctx.font='600 25px "Fira Code",monospace';dctx.fillStyle='#14240f';
+  dctx.fillText(r,px+44,ry);
+  if(t>4.6+j*.9){dctx.fillStyle='#2e9e1f';dctx.font='700 32px "Fira Code",monospace';dctx.fillText('✓',px+pw-64,ry+2)}
+  dctx.globalAlpha=1;
+ });
+ if(t>3.4&&t<9){
+  var sy=py+((t-3.4)/5.6)*(ph-30);
+  dctx.fillStyle='rgba(212,255,58,.85)';dctx.fillRect(px+10,sy,pw-20,6);
+  dctx.fillStyle='rgba(212,255,58,.18)';dctx.fillRect(px+10,sy-44,pw-20,44);
+ }
+ var sx=W*.72,sy2=H*.5;
+ dctx.fillStyle='#141126';dctx.fillRect(sx-72,sy2-196,144,392);
+ dctx.strokeStyle='#3a3850';dctx.lineWidth=3;dctx.strokeRect(sx-72,sy2-196,144,392);
+ var lights=[['#ff3b30',false],['#ffb03a',t>=4.6&&t<9],['#35e065',t>=9]];
+ lights.forEach(function(L,j){
+  var ly=sy2-128+j*128;
+  dctx.beginPath();dctx.arc(sx,ly,46,0,7);
+  dctx.fillStyle=L[1]?L[0]:'#26243a';dctx.fill();
+  if(L[1]){dctx.beginPath();dctx.arc(sx,ly,60+Math.sin(t*6)*5,0,7);dctx.strokeStyle=L[0];dctx.lineWidth=4;dctx.stroke()}
+ });
+ dctx.font='700 30px "Fira Code",monospace';dctx.textAlign='center';
+ dctx.fillStyle=t>=9?'#35e065':'#a9a8b3';
+ dctx.fillText(t>=9?'¡APLICA!':(t>=4.6?'ANALIZANDO…':'PEGA LA OFERTA'),sx,sy2+248);
+ dctx.textAlign='left';
+}
+function demoFrame(now){
+ var t=(now-demoT0)/1000;
+ if(t>=15){finishDemo();return}
+ (demoKind==='neon'?drawNeon:drawLuz)(t);
+ $('#demoBar i').style.width=(t/15*100)+'%';
+ var phase=Math.min(3,Math.floor(t/3.75));
+ if(phase!==demoPhase){demoPhase=phase;$('#demoCap').innerHTML=DEMOS[demoKind].caps[phase]+' <span style="color:#a9a8b3">('+(15-Math.floor(t))+'s)</span>'}
+ demoRaf=requestAnimationFrame(demoFrame);
+}
+function finishDemo(){
+ stopDemo();
+ (demoKind==='neon'?drawNeon:drawLuz)(14.9);
+ $('#demoBar i').style.width='100%';
+ $('#demoCap').innerHTML='<b>Fin de la microdemo.</b> La de verdad, sin recrear: web y código justo debajo.';
+}
+function stopDemo(){if(demoRaf)cancelAnimationFrame(demoRaf);demoRaf=null}
+function startDemo(kind){
+ demoKind=kind;demoPhase=-1;stopDemo();
+ $('#demoTitle').innerHTML=DEMOS[kind].title;
+ $('#demoWeb').href=DEMOS[kind].web;$('#demoCode').href=DEMOS[kind].code;
+ if(reduced){
+  (kind==='neon'?drawNeon:drawLuz)(14.9);
+  $('#demoBar i').style.width='100%';
+  $('#demoCap').innerHTML=DEMOS[kind].caps[3]+' <span style="color:#a9a8b3">(sin animación: tu sistema pide reducir el movimiento)</span>';
+  return;
+ }
+ demoT0=performance.now();
+ demoRaf=requestAnimationFrame(demoFrame);
+}
+document.querySelectorAll('.microdemo').forEach(function(b){
+ b.addEventListener('click',function(e){e.stopPropagation();openWrap(demoWrap);startDemo(b.dataset.demo)});
+});
+$('#demoReplay').addEventListener('click',function(e){e.stopPropagation();if(demoKind)startDemo(demoKind)});
+
+/* ---------- código Konami ---------- */
+var KONAMI=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'],kPos=0;
+document.addEventListener('keydown',function(e){
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(document.querySelector('.modalWrap:not([hidden])'))return;
+ var k=(e.key||'').toLowerCase();
+ kPos=(k===KONAMI[kPos])?kPos+1:(k===KONAMI[0]?1:0);
+ if(kPos===KONAMI.length){
+  kPos=0;
+  document.body.classList.add('konami');
+  setTimeout(function(){document.body.classList.remove('konami')},7000);
+  confetti(220);jingle();
+  toast('★ <b>¡Código Konami!</b> 30 vidas extra… gastadas en tests: LuzVerde lleva 169. La vida que importa es la de tu equipo: <a href="https://wa.me/34675921440" target="_blank" rel="noopener">WhatsApp 675 92 14 40</a>',11000);
+ }
+});
+})();
+</script>
 <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
-<script defer src="main.js?v=20261223d" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
+<script defer src="main.js?v=20261223e" onerror="window.__bootFail&&window.__bootFail('La versión arcade no ha podido cargar.')"></script>
 </body>
 </html>
