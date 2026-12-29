@@ -87,10 +87,64 @@ nav .wrap{height:auto;min-height:58px;flex-wrap:wrap;padding-top:10px;padding-bo
 nav div{display:flex;gap:14px;flex-wrap:wrap}
 .logolink img{height:40px;max-width:230px}
 }
+
+/* --- móvil: una sola columna, botones grandes y contacto siempre a mano --- */
+.photo{isolation:isolate}.photo::after{z-index:-1}
+.photo img{filter:none;object-position:50% 20%}
+.mbar,.play{display:none}
+section{scroll-margin-top:64px}
+@media(max-width:860px){
+body{font-size:16px;overflow-x:hidden;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.wrap{padding:0 18px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.96)}
+nav .wrap{display:block;min-height:0;padding:0}
+nav .wrap>span{display:none}
+nav div{display:flex;flex-wrap:nowrap;gap:0;overflow-x:auto;scrollbar-width:none}
+nav div::-webkit-scrollbar{display:none}
+nav a{flex:1 0 auto;min-height:50px;display:flex;align-items:center;justify-content:center;padding:0 14px;font-size:14px;color:var(--ink);white-space:nowrap}
+nav a.dsk{display:none}
+.hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:26px 0 24px}
+.hero>div:first-child{display:contents}
+.photo{order:-1;width:132px;max-width:none;margin:0 0 20px}
+.photo img{aspect-ratio:1}
+.photo::after{transform:translate(6px,6px)}
+.live{order:1;font-size:12px;margin:18px 0 0;padding:8px 10px;align-self:flex-start}
+h1{font-size:clamp(50px,16.5vw,84px);line-height:.95}
+.tag{font-size:17px;line-height:1.5;margin-top:14px;max-width:none}
+.play{display:flex;align-items:center;justify-content:center;order:2;min-height:50px;margin-top:18px;border:1px solid #55555b;font:600 14px "Fira Code",monospace;text-decoration:none}
+.hud{margin-bottom:0}
+.hud div{padding:14px 16px}
+.hud b{font-size:32px}
+.hud span{display:block;font-size:12px;line-height:1.4;margin-top:4px;text-transform:none;letter-spacing:0}
+section{padding-top:48px}
+h2{font-size:34px;line-height:1.05}
+.sub{margin-bottom:18px}
+.grid3{gap:14px}
+.q{min-height:0;padding:20px 18px}
+.q h3{font-size:30px}
+.q p+p{margin-top:10px}
+.q .st{line-height:1.5}
+.q .lk{gap:10px}
+.q .lk a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #55555b;font-size:15px;text-align:center}
+.q .lk a:first-child{background:var(--acid);color:#0b0b0c;border-color:var(--acid)}
+.two{gap:48px}
+.bar{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:12px;padding:12px 0;font-size:15px}
+.logolink{max-width:100%}
+.logolink img{height:34px;max-width:200px}
+.next{gap:10px}.next div{padding:16px}.next b{font-size:21px}
+.cta{margin-top:52px;padding:30px 16px}
+.cta h2{font-size:38px}
+.cta .btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin:10px 0 0;padding:10px;font-size:14px;overflow-wrap:anywhere}
+footer{padding:28px 0}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,12,.97);border-top:1px solid var(--line)}
+.mbar a{min-height:50px;display:flex;align-items:center;justify-content:center;border:1px solid #55555b;font:600 14px "Fira Code",monospace;text-decoration:none}
+.mbar a:last-child{background:var(--acid);color:#0b0b0c;border-color:var(--acid)}
+.btn:hover,.q:hover,.logolink:hover{transform:none;box-shadow:none}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><span><b>&gt;</b> alberto.claros</span><div><a href="index.html">versión arcade</a><a href="#misiones">¿qué desarrollo?</a><a href="#stack">stack</a><a href="#log">trayectoria</a><a href="#contacto">contacto</a></div></div></nav>
+<nav><div class="wrap"><span><b>&gt;</b> alberto.claros</span><div><a class="dsk" href="index.html?3d=1">versión arcade</a><a href="#misiones">proyectos</a><a href="#stack">stack</a><a href="#log">trayectoria</a><a href="#contacto">contacto</a></div></div></nav>
 
 <div class="wrap">
  <header class="hero">
@@ -99,6 +153,7 @@ nav div{display:flex;gap:14px;flex-wrap:wrap}
    <h1 class="anton">Alberto<br><span>Claros</span> López</h1>
    <p class="tag">Desarrollador junior backend y full stack. Entreno código como entreno fuerza: todos los días y sin atajos.</p>
    <p class="tag">En Tempóreo, trabajando con pymes para llevar la inteligencia artificial a los negocios locales.</p>
+   <a class="play" href="index.html?3d=1">▶ Ver la versión arcade en 3D</a>
   </div>
   <div class="photo"><img src="profile.jpg" alt="Alberto Claros López"></div>
  </header>
@@ -178,7 +233,8 @@ nav div{display:flex;gap:14px;flex-wrap:wrap}
   <a class="btn o" href="cv-alberto-claros.pdf" download>Descargar CV</a>
   <a class="btn o" href="cv-alberto-claros-ats.pdf" download>CV en texto (ATS)</a>
  </div>
- <footer>Hecho en Sevilla · sin atajos · <a href="index.html">versión arcade</a></footer>
+ <footer>Hecho en Sevilla · sin atajos · <a href="index.html?3d=1">versión arcade</a></footer>
 </div>
+<div class="mbar"><a href="cv-alberto-claros.pdf" download>CV</a><a href="https://www.linkedin.com/in/albertocll/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:albertoclaroslaboral@gmail.com">Escríbeme</a></div>
 </body>
 </html>

@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* En el móvil se abre la versión normal. El 3D queda detrás de ?3d=1 */
+if(!/[?&]3d=1/.test(location.search)&&matchMedia("(max-width:700px),(pointer:coarse) and (max-height:500px)").matches)location.replace("classic.html"+location.hash);
+</script>
 <title>Alberto Claros López · Desarrollador junior · Arcade</title>
 <meta name="description" content="Portfolio de Alberto Claros López, desarrollador junior en Sevilla. Java, Spring Boot, C# y .NET. Entra en la recreativa.">
 <meta property="og:title" content="Alberto Claros López · Portfolio">
